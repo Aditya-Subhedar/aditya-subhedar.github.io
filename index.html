@@ -236,46 +236,23 @@
             <!-- SDLC Phase Grid inside SPPU -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
-              <!-- Phase 1: KytoQuant (Practical Utility & 6-Tab Workflow Overview) -->
-              <div class="md:col-span-2 p-5 rounded-xl bg-[#090e1a] border border-sky-500/25 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                <div class="lg:col-span-6">
-                  <div class="img-frame aspect-video" onclick="openLightbox('assets\KytoQuant-UI.jpeg', 'KytoQuant — End-to-end neuroscience imaging suite replacing manual ImageJ workflows')">
-                    <img src="assets\KytoQuant-UI.jpeg" alt="KytoQuant UI" data-label="assets/kytoquant-ui.jpg (KytoQuant Software Screenshot)" onerror="handleImgError(this)" />
+              <!-- Phase 1: KytoQuant (2x2 Image Grid + Deep Focus on Tab 1 & Tab 2) -->
+              <div class="md:col-span-2 p-5 sm:p-6 rounded-xl bg-[#090e1a] border border-sky-500/25 flex flex-col gap-6">
+
+                <!-- Header Row -->
+                <div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
+                  <div class="max-w-3xl">
+                    <span class="text-[11px] font-mono text-sky-400 uppercase tracking-wider block mb-1">01 &middot; Flagship Software &middot; End-to-End Dry Lab Suite</span>
+                    <h4 class="text-xl sm:text-2xl font-semibold text-white mb-2">KytoQuant: Raw Image to Publication</h4>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                      Designed specifically for non-coding neuroscientists to automate relative quantification of histological brain tissues—replacing slow, fragmented ImageJ + Excel workflows with a single fast desktop workspace.
+                    </p>
                   </div>
-                </div>
-                <div class="lg:col-span-6 flex flex-col">
-                  <span class="text-[11px] font-mono text-sky-400 uppercase tracking-wider mb-1">01 &middot; Flagship Software &middot; End-to-End Dry Lab Suite</span>
-                  <h4 class="text-xl font-semibold text-white mb-2">KytoQuant: Raw Image to Publication</h4>
-                  <p class="text-xs text-slate-300 leading-relaxed mb-4">
-                    Designed specifically for non-coding neuroscientists to automate relative quantification of histological brain tissues—cutting out hours of repetitive clicking across ImageJ, Excel, and plotting tools.
-                  </p>
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-300 mb-4">
-                    <div class="p-2.5 rounded-lg bg-slate-900/80 border border-slate-800">
-                      <span class="text-sky-400 font-mono text-[10px] block mb-0.5">01–02 &middot; Preprocess &amp; Quantify</span>
-                      Reads raw Zeiss, Leica, Nikon &amp; Olympus files with automated + manual segmentation and batch Excel export.
-                    </div>
-                    <div class="p-2.5 rounded-lg bg-slate-900/80 border border-slate-800">
-                      <span class="text-sky-400 font-mono text-[10px] block mb-0.5">03–04 &middot; Composite &amp; Panels</span>
-                      Multi-layer mask blending, annotations, and automated A/B/C subpanel grids for manuscripts.
-                    </div>
-                    <div class="p-2.5 rounded-lg bg-slate-900/80 border border-slate-800">
-                      <span class="text-sky-400 font-mono text-[10px] block mb-0.5">05 &middot; Sholl Analysis</span>
-                      Golgi morphological profiling to map dendrite branching and spine densities in real time.
-                    </div>
-                    <div class="p-2.5 rounded-lg bg-slate-900/80 border border-slate-800">
-                      <span class="text-sky-400 font-mono text-[10px] block mb-0.5">06 &middot; Stats &amp; Figures</span>
-                      Auto-parses quantification data into 300 DPI bar/box/violin plots with built-in t-test &amp; ANOVA brackets.
-                    </div>
-                  </div>
-                  <div class="flex flex-wrap gap-1.5">
-                    <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-800 text-sky-300">Python</span>
-                    <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-800 text-sky-300">OpenCV</span>
-                    <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-800 text-sky-300">scikit-image</span>
-                    <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-800 text-sky-300">Tkinter</span>
-                  </div>
-                  <div class="flex flex-wrap gap-2.5 mt-4 pt-4 border-t border-slate-800/80">
+                  <div class="flex flex-wrap gap-2.5 shrink-0">
                     <a href="https://github.com/Aditya-Subhedar/Fluorescence-Microscopy-Analysis-App" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/30 text-xs font-mono transition">
-                      <i data-lucide="github" class="w-3.5 h-3.5"></i>
+                      <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                      </svg>
                       GitHub Repo
                     </a>
                     <a href="https://drive.google.com/file/d/1tAjGuWuEgN4EieYKuZ_kDrIhr2L8dAuy/view?usp=sharing" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-purple-500/15 hover:bg-purple-500/25 text-purple-300 border border-purple-500/30 text-xs font-mono transition">
@@ -284,6 +261,75 @@
                     </a>
                   </div>
                 </div>
+
+                <!-- 2x2 Image Grid (Tab 1 & Tab 2 Focus) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="img-frame aspect-video" onclick="openLightbox('assets/KytoQuant-UI.jpeg', 'Tab 1: Microscope Image Preprocessing — Proprietary OME, CZI, LIF, ND2 loading & Z-stack control')">
+                    <img src="assets\KytoQuant-UI.tif" alt="KytoQuant Tab 1 Preprocessing UI" data-label="assets/KytoQuant-UI.jpeg (Tab 1: Preprocessing)" onerror="handleImgError(this)" />
+                  </div>
+                  <div class="img-frame aspect-video" onclick="openLightbox('assets/kytoquant-tab1-zoom.jpg', 'Tab 1: Adaptive Hybrid Rendering — Deep zoom & smooth panning without lag')">
+                    <img src="assets\KytoQuant-Tab1.tif" alt="KytoQuant Tab 1 Viewport" data-label="assets/kytoquant-tab1-zoom.jpg (Tab 1: Zoom / Z-Stack)" onerror="handleImgError(this)" />
+                  </div>
+                  <div class="img-frame aspect-video" onclick="openLightbox('assets/kytoquant-tab2-seg.jpg', 'Tab 2: Automated Segmentation — Otsu, EDT+Watershed & DoG+Top Hat with real-time sliders')">
+                    <img src="assets\KytoQuant-Tab2.tif" alt="KytoQuant Tab 2 Segmentation" data-label="assets/kytoquant-tab2-seg.jpg (Tab 2: Segmentation UI)" onerror="handleImgError(this)" />
+                  </div>
+                  <div class="img-frame aspect-video" onclick="openLightbox('assets/kytoquant-tab2-roi.jpg', 'Tab 2: Precision Manual Editing & Export — Lasso Fill, ROI indexing & Excel/CSV output')">
+                    <img src="assets\KytoQuant-Tab2-ROI.png" alt="KytoQuant Tab 2 Manual Tools" data-label="assets/kytoquant-tab2-roi.jpg (Tab 2: ROI / Manual Tools)" onerror="handleImgError(this)" />
+                  </div>
+                </div>
+
+                <!-- Tab 1 & Tab 2 Deep Dive -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                  <!-- Tab 1 -->
+                  <div class="p-4 rounded-xl bg-slate-900/75 border border-sky-500/20">
+                    <span class="text-[11px] font-mono text-sky-400 uppercase tracking-wider block mb-1">Tab 1 &middot; Core Innovation</span>
+                    <h5 class="text-sm font-semibold text-white mb-2.5">Microscope Image Preprocessing</h5>
+                    <ul class="space-y-2 text-xs text-slate-300 leading-relaxed list-disc list-inside marker:text-sky-400">
+                      <li><strong class="text-white">Multi-Vendor Raw Support:</strong> Natively loads OME-TIFF, TIF, CZI (Zeiss), LIF (Leica), ND2 (Nikon), and OIB/OIF/OIR (Olympus) files.</li>
+                      <li><strong class="text-white">Intelligent Dimension Correction:</strong> Auto range expansion, Z-stack collapsing methods, pseudocoloring, and fixing unstitched mosaic issues.</li>
+                      <li><strong class="text-white">Adaptive Hybrid Rendering:</strong> Dynamically scales processing to the viewport so deep zoom and pan stay lag-free at full resolution.</li>
+                      <li><strong class="text-white">Keyboard-Driven Batch Flow:</strong> Multi-image navigation (<code class="text-sky-300">←/→</code>) and Z-stack traversal (<code class="text-sky-300">↑/↓</code>) for rapid screening.</li>
+                    </ul>
+                  </div>
+
+                  <!-- Tab 2 -->
+                  <div class="p-4 rounded-xl bg-slate-900/75 border border-sky-500/20">
+                    <span class="text-[11px] font-mono text-sky-400 uppercase tracking-wider block mb-1">Tab 2 &middot; Core Innovation</span>
+                    <h5 class="text-sm font-semibold text-white mb-2.5">Automated &amp; Manual Quantification</h5>
+                    <ul class="space-y-2 text-xs text-slate-300 leading-relaxed list-disc list-inside marker:text-sky-400">
+                      <li><strong class="text-white">Adaptive Segmentation:</strong> Routes Otsu's (cells + fibres), EDT + Watershed (cells), and DoG + Top Hat (fibres), auto-calibrated to image magnification.</li>
+                      <li><strong class="text-white">Zero-Lag Batch Engine:</strong> Real-time hue/intensity/morphology sliders, 20-state undo/redo, and a <code class="text-sky-300">ThreadPoolExecutor</code> RAM pre-fetch cache.</li>
+                      <li><strong class="text-white">Precision Edit &amp; Calibration:</strong> Manual pencil/eraser, ellipse &amp; Lasso Fill tools, plus OME/CZI XML metadata extraction for absolute <code class="text-sky-300">μm²</code> areas.</li>
+                      <li><strong class="text-white">Granular Profiling &amp; Export:</strong> Real-time area/cluster stats, single-ROI proximity metrics, JSON presets, overlaid images, and multi-sheet Excel/CSV workbooks.</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <!-- Remaining Tabs (Compact Row) -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs text-slate-300">
+                  <div class="p-2.5 rounded-lg bg-slate-900/50 border border-slate-800">
+                    <span class="text-slate-400 font-mono text-[10px] block mb-0.5">Tab 3–4 &middot; Composite &amp; Panels</span>
+                    Multi-layer mask blending, annotations, and automated A/B/C subpanel grids for manuscripts.
+                  </div>
+                  <div class="p-2.5 rounded-lg bg-slate-900/50 border border-slate-800">
+                    <span class="text-slate-400 font-mono text-[10px] block mb-0.5">Tab 5 &middot; Sholl Analysis</span>
+                    Golgi morphological profiling to map dendrite branching and spine densities in real time.
+                  </div>
+                  <div class="p-2.5 rounded-lg bg-slate-900/50 border border-slate-800">
+                    <span class="text-slate-400 font-mono text-[10px] block mb-0.5">Tab 6 &middot; Stats &amp; Figures</span>
+                    Auto-parses quantification data into 300 DPI bar/box/violin plots with t-test &amp; ANOVA brackets.
+                  </div>
+                </div>
+
+                <!-- Tech Stack -->
+                <div class="flex flex-wrap gap-1.5 pt-2 border-t border-slate-800/80">
+                  <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-800 text-sky-300">Python</span>
+                  <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-800 text-sky-300">OpenCV</span>
+                  <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-800 text-sky-300">scikit-image</span>
+                  <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-800 text-sky-300">Tkinter</span>
+                  <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-800 text-sky-300">ThreadPoolExecutor</span>
+                </div>
+
               </div>
 
               <!-- Phase 2: User Testing & PhD Collaboration -->
