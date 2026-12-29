@@ -42,8 +42,9 @@
         linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
     }
     .glass-nav {
-      background: rgba(6, 9, 15, 0.8);
+      background: rgba(6, 9, 15, 0.85);
       backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid rgba(148, 163, 184, 0.12);
     }
     .img-frame {
@@ -77,114 +78,155 @@
     }
   </style>
 </head>
-<body class="font-sans antialiased selection:bg-sky-500/30 selection:text-sky-200 grid-bg">
+<body class="font-sans antialiased selection:bg-sky-500/30 selection:text-sky-200 grid-bg overflow-x-hidden">
 
   <!-- Navbar -->
   <header class="glass-nav fixed top-0 left-0 right-0 z-50">
-    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
       <a href="#top" class="font-mono text-sm font-semibold text-white flex items-center gap-2">
         <span class="w-2 h-2 rounded-full bg-sky-400"></span>
         aditya.subhedar
       </a>
+
+      <!-- Desktop Nav -->
       <nav class="hidden md:flex items-center gap-7 text-sm text-slate-300">
         <a href="#timeline" class="hover:text-sky-400 transition">Timeline</a>
         <a href="#skills" class="hover:text-sky-400 transition">Stack</a>
-        <a href="Aditya_Subhedar_Resume.pdf" target="_blank" class="px-3.5 py-1.5 rounded-md bg-white text-slate-950 font-semibold hover:bg-sky-200 transition">
+        <a href="#contact" class="hover:text-sky-400 transition">Contact</a>
+        <a href="Aditya_Subhedar_Resume.pdf" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-md bg-white text-slate-950 font-semibold hover:bg-sky-200 transition">
           Resume PDF
         </a>
       </nav>
-      <a href="#contact" class="md:hidden text-xs font-mono text-sky-400 border border-sky-500/30 px-3 py-1.5 rounded">
-        Contact
-      </a>
+
+      <!-- Mobile Menu Button -->
+      <button id="menuBtn" class="md:hidden p-2 -mr-2 text-slate-300 hover:text-white transition" aria-label="Toggle Menu" aria-expanded="false">
+        <i data-lucide="menu" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Nav -->
+    <div id="mobileMenu" class="hidden md:hidden px-4 pb-4 pt-2 border-t border-slate-800/80 bg-[#06090f]/95">
+      <div class="flex flex-col gap-3 text-sm text-slate-300">
+        <a href="#timeline" class="mobile-link py-1.5 hover:text-sky-400 transition">Timeline</a>
+        <a href="#skills" class="mobile-link py-1.5 hover:text-sky-400 transition">Technical Stack</a>
+        <a href="#contact" class="mobile-link py-1.5 hover:text-sky-400 transition">Contact</a>
+        <a href="Aditya_Subhedar_Resume.pdf" target="_blank" rel="noopener" class="mt-1 text-center px-3.5 py-2 rounded-md bg-white text-slate-950 font-semibold hover:bg-sky-200 transition">
+          Resume PDF
+        </a>
+      </div>
     </div>
   </header>
 
-  <main id="top" class="max-w-6xl mx-auto px-6 pt-28 pb-24">
+  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 pt-24 sm:pt-28 pb-20 sm:pb-24">
 
     <!-- Visual Hero Section -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center pb-20 border-b border-slate-800/80">
-      <div class="lg:col-span-7">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-xs font-mono mb-6">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          Open to Full-Time Roles &middot; Software Development / AI / CV / Python / Research
+    <section class="relative grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center pb-16 sm:pb-20 pt-2 sm:pt-4 border-b border-slate-800/80">
+
+      <!-- Left Fixed Social Rail (Large Desktop Only) -->
+      <div class="hidden xl:flex fixed left-6 bottom-0 flex-col items-center gap-4 z-40">
+        <a href="https://github.com/aditya-subhedar" target="_blank" rel="noopener" aria-label="GitHub" class="w-9 h-9 rounded-full bg-slate-900/90 border border-slate-700/80 flex items-center justify-center text-slate-300 hover:text-white hover:border-sky-400 transition">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+          </svg>
+        </a>
+        <a href="https://linkedin.com/in/aditya-subhedar" target="_blank" rel="noopener" aria-label="LinkedIn" class="w-9 h-9 rounded-full bg-slate-900/90 border border-slate-700/80 flex items-center justify-center text-slate-300 hover:text-sky-400 hover:border-sky-400 transition">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+          </svg>
+        </a>
+        <a href="https://instagram.com/adi1ya_s" target="_blank" rel="noopener" aria-label="Instagram" class="w-9 h-9 rounded-full bg-slate-900/90 border border-slate-700/80 flex items-center justify-center text-slate-300 hover:text-pink-400 hover:border-pink-400 transition">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"/>
+          </svg>
+        </a>
+        <a href="https://wa.me/919372163641" target="_blank" rel="noopener" aria-label="WhatsApp" class="w-9 h-9 rounded-full bg-slate-900/90 border border-slate-700/80 flex items-center justify-center text-slate-300 hover:text-emerald-400 hover:border-emerald-400 transition">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.32a8.188 8.188 0 0 1-1.26-4.38c.01-4.54 3.7-8.24 8.25-8.24M8.53 7.33c-.16 0-.43.06-.66.31-.22.25-.87.85-.87 2.07s.89 2.4 1.01 2.56c.13.17 1.76 2.68 4.25 3.76.59.26 1.06.41 1.42.53.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.22-.16-.47-.28-.25-.12-1.47-.73-1.7-.81-.22-.08-.39-.12-.56.12-.17.25-.64.81-.79.98-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.77-1.84-.2-.48-.41-.42-.56-.43h-.48z"/>
+          </svg>
+        </a>
+        <div class="w-px h-20 bg-slate-700/80 mt-1"></div>
+      </div>
+
+      <!-- Right Fixed Email Rail (Large Desktop Only) -->
+      <div class="hidden xl:flex fixed right-6 bottom-0 flex-col items-center gap-4 z-40">
+        <a href="mailto:aditya.subhedar1@gmail.com" class="font-mono text-xs tracking-widest text-slate-400 hover:text-sky-400 transition" style="writing-mode: vertical-rl;">
+          aditya.subhedar1@gmail.com
+        </a>
+        <div class="w-px h-20 bg-slate-700/80 mt-1"></div>
+      </div>
+
+      <!-- Left Content Column -->
+      <div class="lg:col-span-7 text-center lg:text-left order-2 lg:order-1">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/25 text-sky-300 text-xs font-mono mb-5 sm:mb-6">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+          AI / CV Engineer &middot; Python &amp; Research Software
         </div>
 
-        <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-[1.08] mb-5">
-          Building <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-cyan-300 to-emerald-400">vision systems</span> &amp; research software that ship.
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold tracking-tight text-white leading-[1.06] mb-4">
+          Hi, I'm <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-400 to-purple-500">Aditya Subhedar</span>
         </h1>
 
-        <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mb-8">
-          I'm <strong class="text-white">Aditya Subhedar</strong>, a 2026 B.Tech CSE graduate from MIT-WPU, Pune. From authoring end-to-end bio-imaging suites and behavioral tracking tools at Savitribai Phule Pune University to deploying quantized CV models on Raspberry Pi, this page is a visual, chronological log of my work.
+        <p class="text-base sm:text-lg lg:text-xl font-semibold text-transparent bg-clip-text bg-gradient-to-r from-sky-300 to-emerald-300 mb-5">
+          Software Developer &bull; Computer Vision &bull; Research Engineering
         </p>
 
-        <!-- High-contrast Action & Social Buttons (Inline SVGs so they never disappear) -->
-        <div class="flex flex-wrap gap-3">
-          <a href="#timeline" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-sm transition">
-            Explore the Timeline
-            <i data-lucide="arrow-down" class="w-4 h-4"></i>
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl mx-auto lg:mx-0 mb-3">
+          I build practical AI, computer vision, and scientific software that turn complex research workflows into fast, reliable tools people actually enjoy using.
+        </p>
+
+        <p class="text-sm sm:text-base text-slate-400 leading-relaxed max-w-xl mx-auto lg:mx-0 mb-8">
+          From authoring end-to-end bio-imaging suites and behavioral trackers at Savitribai Phule Pune University to deploying quantized CV models on Raspberry Pi, I bridge the gap between research ideas and working products.
+        </p>
+
+        <!-- Primary & Secondary CTA Buttons -->
+        <div class="flex flex-wrap justify-center lg:justify-start items-center gap-3.5 mb-6">
+          <a href="#timeline" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-gradient-to-r from-cyan-400 via-sky-500 to-purple-500 hover:opacity-95 text-slate-950 font-semibold text-sm shadow-lg shadow-sky-500/20 transition">
+            Explore My Work
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
           </a>
-          <a href="https://github.com/aditya-subhedar" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white border border-slate-600 text-sm font-medium transition">
-            <svg class="w-4 h-4 fill-white" viewBox="0 0 24 24" aria-hidden="true">
-              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
-            </svg>
-            GitHub
+          <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-slate-900/70 hover:bg-slate-800 text-white border border-slate-600/80 text-sm font-medium transition">
+            Let's Collaborate
           </a>
-          <a href="https://linkedin.com/in/aditya-subhedar" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#0A66C2]/15 hover:bg-[#0A66C2]/25 text-white border border-[#0A66C2]/60 text-sm font-medium transition">
-            <svg class="w-4 h-4 fill-[#38bdf8]" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
-            </svg>
-            LinkedIn
+        </div>
+
+        <!-- Mobile/Tablet Social Links -->
+        <div class="flex xl:hidden flex-wrap justify-center lg:justify-start items-center gap-3 pt-2">
+          <a href="https://github.com/aditya-subhedar" target="_blank" rel="noopener" class="w-10 h-10 rounded-full bg-slate-900 border border-slate-700 flex items-center justify-center text-slate-300 hover:text-white hover:border-sky-400 transition" aria-label="GitHub">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
           </a>
-          <a href="mailto:aditya.subhedar1@gmail.com" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white border border-slate-600 text-sm font-medium transition">
-            <i data-lucide="mail" class="w-4 h-4 text-emerald-400"></i>
-            Email
+          <a href="https://linkedin.com/in/aditya-subhedar" target="_blank" rel="noopener" class="w-10 h-10 rounded-full bg-slate-900 border border-slate-700 flex items-center justify-center text-slate-300 hover:text-sky-400 hover:border-sky-400 transition" aria-label="LinkedIn">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          </a>
+          <a href="https://instagram.com/adi1ya_s" target="_blank" rel="noopener" class="w-10 h-10 rounded-full bg-slate-900 border border-slate-700 flex items-center justify-center text-slate-300 hover:text-pink-400 hover:border-pink-400 transition" aria-label="Instagram">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"/></svg>
+          </a>
+          <a href="https://wa.me/919372163641" target="_blank" rel="noopener" class="w-10 h-10 rounded-full bg-slate-900 border border-slate-700 flex items-center justify-center text-slate-300 hover:text-emerald-400 hover:border-emerald-400 transition" aria-label="WhatsApp">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.32a8.188 8.188 0 0 1-1.26-4.38c.01-4.54 3.7-8.24 8.25-8.24M8.53 7.33c-.16 0-.43.06-.66.31-.22.25-.87.85-.87 2.07s.89 2.4 1.01 2.56c.13.17 1.76 2.68 4.25 3.76.59.26 1.06.41 1.42.53.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.22-.16-.47-.28-.25-.12-1.47-.73-1.7-.81-.22-.08-.39-.12-.56.12-.17.25-.64.81-.79.98-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.77-1.84-.2-.48-.41-.42-.56-.43h-.48z"/></svg>
           </a>
         </div>
       </div>
 
-      <!-- Clean Portrait Frame (Location Badge Removed) -->
-      <div class="lg:col-span-5">
-        <div class="img-frame aspect-[4/5] max-w-sm mx-auto shadow-2xl shadow-sky-950/40" onclick="openLightbox('assets\profile.jpeg', 'Aditya Subhedar — B.Tech CSE, MIT-WPU Pune')">
-          <img src="assets\profile.jpeg" alt="Aditya Subhedar" data-label="assets/profile.jpg (Your Portrait)" onerror="handleImgError(this)" />
-        </div>
-      </div>
-    </section>
-
-        <!-- Compact Metrics Strip -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-          <div class="p-3.5 rounded-xl bg-surface border border-slate-800/90">
-            <div class="text-xl font-bold text-white font-mono">10x</div>
-            <div class="text-[11px] text-slate-400">Lab workflow speedup</div>
-          </div>
-          <div class="p-3.5 rounded-xl bg-surface border border-slate-800/90">
-            <div class="text-xl font-bold text-white font-mono">92%+</div>
-            <div class="text-[11px] text-slate-400">Edge CV mAP50</div>
-          </div>
-          <div class="p-3.5 rounded-xl bg-surface border border-slate-800/90">
-            <div class="text-xl font-bold text-white font-mono">50x</div>
-            <div class="text-[11px] text-slate-400">Video pipeline gain</div>
-          </div>
-          <div class="p-3.5 rounded-xl bg-surface border border-slate-800/90">
-            <div class="text-xl font-bold text-white font-mono">2 Papers</div>
-            <div class="text-[11px] text-slate-400">1 Accepted, 1 Review</div>
+      <!-- Circular Portrait Frame -->
+      <div class="lg:col-span-5 flex justify-center order-1 lg:order-2">
+        <div class="p-1 rounded-full bg-gradient-to-tr from-sky-500/40 via-cyan-400/20 to-purple-500/40 shadow-2xl shadow-sky-950/60">
+          <div class="img-frame !rounded-full aspect-square w-52 sm:w-72 md:w-80 lg:w-[340px] border-2 border-[#06090f]" onclick="openLightbox('assets/profile.jpeg', 'Aditya Subhedar — B.Tech CSE, MIT-WPU Pune')">
+            <img src="assets/profile.jpeg" alt="Aditya Subhedar" class="object-cover object-top" data-label="assets/profile.jpeg (Your Portrait)" onerror="handleImgError(this)" />
           </div>
         </div>
       </div>
-
-      
     </section>
 
     <!-- Chronological Timeline Header -->
-    <section id="timeline" class="pt-20 pb-10">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-14">
+    <section id="timeline" class="pt-16 sm:pt-20 pb-10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 sm:mb-14">
         <div>
           <span class="font-mono text-xs text-sky-400 uppercase tracking-widest">Chronological Archive</span>
-          <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">My Journey (2025 – 2026)</h2>
+          <h2 class="text-2xl sm:text-4xl font-bold text-white mt-2">My Journey (2024 – 2026)</h2>
           <p class="text-sm text-slate-400 mt-2 max-w-xl">
-            Every major milestone, workplace, hardware build, software release, and publication in reverse chronological order. Click any image to inspect full-size.
+            Every major milestone, workplace, hardware build, software release, and publication in reverse chronological order. Tap or click any image to inspect full-size.
           </p>
         </div>
-        <div class="flex gap-2 text-xs font-mono">
+        <div class="flex flex-wrap gap-2 text-xs font-mono">
           <span class="px-2.5 py-1 rounded bg-sky-500/10 text-sky-400 border border-sky-500/20">Research &amp; SDLC</span>
           <span class="px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Edge CV</span>
           <span class="px-2.5 py-1 rounded bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">Education</span>
@@ -192,7 +234,7 @@
       </div>
 
       <!-- Vertical Timeline Container -->
-      <div class="relative pl-6 sm:pl-12 space-y-16">
+      <div class="relative pl-6 sm:pl-12 space-y-12 sm:space-y-16">
         <!-- Vertical Gradient Line -->
         <div class="timeline-line absolute left-[7px] sm:left-[15px] top-2 bottom-2 w-[2px]"></div>
 
@@ -202,15 +244,15 @@
         <article id="sppu-sdlc" class="relative reveal">
           <span class="absolute -left-[23px] sm:-left-[39px] top-2 w-4 h-4 rounded-full bg-sky-400 ring-4 ring-[#06090f] shadow-[0_0_15px_rgba(56,189,248,0.8)]"></span>
 
-          <div class="flex flex-wrap items-center gap-3 mb-3">
+          <div class="flex flex-wrap items-center gap-2 sm:gap-3 mb-3">
             <span class="font-mono text-xs font-semibold px-3 py-1 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30">
               Jan 2026 – Dec 2026
             </span>
             <span class="font-mono text-xs text-slate-400">Dept. of Biotechnology, Savitribai Phule Pune University (SPPU)</span>
           </div>
 
-          <div class="rounded-2xl bg-surface border border-slate-800/90 p-6 sm:p-8 shadow-xl">
-            <h3 class="text-2xl font-bold text-white mb-2">
+          <div class="rounded-2xl bg-surface border border-slate-800/90 p-4 sm:p-6 md:p-8 shadow-xl">
+            <h3 class="text-xl sm:text-2xl font-bold text-white mb-2">
               Software Engineering &amp; Research Intern — Building KytoQuant &amp; Lab Infrastructure
             </h3>
             <p class="text-sm text-slate-300 leading-relaxed mb-5 max-w-3xl">
@@ -226,24 +268,24 @@
             </div>
 
             <!-- Hero Workplace Banner -->
-            <div class="img-frame aspect-[21/9] mb-8" onclick="openLightbox('assets\sppu-lab.jpeg', 'Department of Biotechnology, Savitribai Phule Pune University (SPPU), Pune')">
-              <img src="assets\sppu-lab.jpeg" alt="SPPU Biotechnology Lab" data-label="assets/sppu-lab.jpg (SPPU Campus / Lab Photo)" onerror="handleImgError(this)" />
-              <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent p-4">
-                <p class="text-xs font-mono text-slate-200">📍 Department of Biotechnology, SPPU, Pune — Interdisciplinary Research Base</p>
+            <div class="img-frame aspect-video sm:aspect-[21/9] mb-6 sm:mb-8" onclick="openLightbox('assets/sppu-lab.jpeg', 'Department of Biotechnology, Savitribai Phule Pune University (SPPU), Pune')">
+              <img src="assets/sppu-lab.jpeg" alt="SPPU Biotechnology Lab" data-label="assets/sppu-lab.jpeg (SPPU Campus / Lab Photo)" onerror="handleImgError(this)" />
+              <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent p-3 sm:p-4">
+                <p class="text-[11px] sm:text-xs font-mono text-slate-200">📍 Department of Biotechnology, SPPU, Pune — Interdisciplinary Research Base</p>
               </div>
             </div>
 
             <!-- SDLC Phase Grid inside SPPU -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
 
               <!-- Phase 1: KytoQuant (2x2 Image Grid + Deep Focus on Tab 1 & Tab 2) -->
-              <div class="md:col-span-2 p-5 sm:p-6 rounded-xl bg-[#090e1a] border border-sky-500/25 flex flex-col gap-6">
+              <div class="md:col-span-2 p-4 sm:p-6 rounded-xl bg-[#090e1a] border border-sky-500/25 flex flex-col gap-5 sm:gap-6">
 
                 <!-- Header Row -->
                 <div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
                   <div class="max-w-3xl">
                     <span class="text-[11px] font-mono text-sky-400 uppercase tracking-wider block mb-1">01 &middot; Flagship Software &middot; End-to-End Dry Lab Suite</span>
-                    <h4 class="text-xl sm:text-2xl font-semibold text-white mb-2">KytoQuant: Raw Image to Publication</h4>
+                    <h4 class="text-lg sm:text-2xl font-semibold text-white mb-2">KytoQuant: Raw Image to Publication</h4>
                     <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
                       Designed specifically for non-coding neuroscientists to automate relative quantification of histological brain tissues—replacing slow, fragmented ImageJ + Excel workflows with a single fast desktop workspace.
                     </p>
@@ -263,24 +305,23 @@
                 </div>
 
                 <!-- 2x2 Image Grid (Tab 1 & Tab 2 Focus) -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div class="img-frame aspect-video" onclick="openLightbox('assets/KytoQuant-UI.jpeg', 'Tab 1: Microscope Image Preprocessing — Proprietary OME, CZI, LIF, ND2 loading & Z-stack control')">
-                    <img src="assets\KytoQuant-UI.tif" alt="KytoQuant Tab 1 Preprocessing UI" data-label="assets/KytoQuant-UI.jpeg (Tab 1: Preprocessing)" onerror="handleImgError(this)" />
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                  <div class="img-frame aspect-video" onclick="openLightbox('assets/KytoQuant-UI.tif', 'Tab 1: Microscope Image Preprocessing — Proprietary OME, CZI, LIF, ND2 loading & Z-stack control')">
+                    <img src="assets/KytoQuant-UI.tif" alt="KytoQuant Tab 1 Preprocessing UI" data-label="assets/KytoQuant-UI.tif (Tab 1: Preprocessing)" onerror="handleImgError(this)" />
                   </div>
-                  <div class="img-frame aspect-video" onclick="openLightbox('assets/kytoquant-tab1-zoom.jpg', 'Tab 1: Adaptive Hybrid Rendering — Deep zoom & smooth panning without lag')">
-                    <img src="assets\KytoQuant-Tab1.tif" alt="KytoQuant Tab 1 Viewport" data-label="assets/kytoquant-tab1-zoom.jpg (Tab 1: Zoom / Z-Stack)" onerror="handleImgError(this)" />
+                  <div class="img-frame aspect-video" onclick="openLightbox('assets/KytoQuant-Tab1.tif', 'Tab 1: Adaptive Hybrid Rendering — Deep zoom & smooth panning without lag')">
+                    <img src="assets/KytoQuant-Tab1.tif" alt="KytoQuant Tab 1 Viewport" data-label="assets/KytoQuant-Tab1.tif (Tab 1: Zoom / Z-Stack)" onerror="handleImgError(this)" />
                   </div>
-                  <div class="img-frame aspect-video" onclick="openLightbox('assets/kytoquant-tab2-seg.jpg', 'Tab 2: Automated Segmentation — Otsu, EDT+Watershed & DoG+Top Hat with real-time sliders')">
-                    <img src="assets\KytoQuant-Tab2.tif" alt="KytoQuant Tab 2 Segmentation" data-label="assets/kytoquant-tab2-seg.jpg (Tab 2: Segmentation UI)" onerror="handleImgError(this)" />
+                  <div class="img-frame aspect-video" onclick="openLightbox('assets/KytoQuant-Tab2.tif', 'Tab 2: Automated Segmentation — Otsu, EDT+Watershed & DoG+Top Hat with real-time sliders')">
+                    <img src="assets/KytoQuant-Tab2.tif" alt="KytoQuant Tab 2 Segmentation" data-label="assets/KytoQuant-Tab2.tif (Tab 2: Segmentation UI)" onerror="handleImgError(this)" />
                   </div>
-                  <div class="img-frame aspect-video" onclick="openLightbox('assets/kytoquant-tab2-roi.jpg', 'Tab 2: Precision Manual Editing & Export — Lasso Fill, ROI indexing & Excel/CSV output')">
-                    <img src="assets\KytoQuant-Tab2-ROI.png" alt="KytoQuant Tab 2 Manual Tools" data-label="assets/kytoquant-tab2-roi.jpg (Tab 2: ROI / Manual Tools)" onerror="handleImgError(this)" />
+                  <div class="img-frame aspect-video" onclick="openLightbox('assets/KytoQuant-Tab2-ROI.png', 'Tab 2: Precision Manual Editing & Export — Lasso Fill, ROI indexing & Excel/CSV output')">
+                    <img src="assets/KytoQuant-Tab2-ROI.png" alt="KytoQuant Tab 2 Manual Tools" data-label="assets/KytoQuant-Tab2-ROI.png (Tab 2: ROI / Manual Tools)" onerror="handleImgError(this)" />
                   </div>
                 </div>
 
                 <!-- Tab 1 & Tab 2 Deep Dive -->
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                  <!-- Tab 1 -->
                   <div class="p-4 rounded-xl bg-slate-900/75 border border-sky-500/20">
                     <span class="text-[11px] font-mono text-sky-400 uppercase tracking-wider block mb-1">Tab 1 &middot; Core Innovation</span>
                     <h5 class="text-sm font-semibold text-white mb-2.5">Microscope Image Preprocessing</h5>
@@ -292,7 +333,6 @@
                     </ul>
                   </div>
 
-                  <!-- Tab 2 -->
                   <div class="p-4 rounded-xl bg-slate-900/75 border border-sky-500/20">
                     <span class="text-[11px] font-mono text-sky-400 uppercase tracking-wider block mb-1">Tab 2 &middot; Core Innovation</span>
                     <h5 class="text-sm font-semibold text-white mb-2.5">Automated &amp; Manual Quantification</h5>
@@ -329,13 +369,12 @@
                   <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-800 text-sky-300">Tkinter</span>
                   <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-800 text-sky-300">ThreadPoolExecutor</span>
                 </div>
-
               </div>
 
               <!-- Phase 2: User Testing & PhD Collaboration -->
               <div class="p-4 rounded-xl bg-[#090e1a] border border-slate-800/80 flex flex-col">
-                <div class="img-frame aspect-video mb-4" onclick="openLightbox('assets\KytoQuant-testing.jpg', 'Iterative user testing and requirement gathering with PhD neuroscience scholars at SPPU')">
-                  <img src="assets\KytoQuant-testing.jpg" alt="KytoQuant User Testing" data-label="assets/kytoquant-testing.jpg (Lab User Testing Photo)" onerror="handleImgError(this)" />
+                <div class="img-frame aspect-video mb-4" onclick="openLightbox('assets/KytoQuant-testing.jpg', 'Iterative user testing and requirement gathering with PhD neuroscience scholars at SPPU')">
+                  <img src="assets/KytoQuant-testing.jpg" alt="KytoQuant User Testing" data-label="assets/KytoQuant-testing.jpg (Lab User Testing Photo)" onerror="handleImgError(this)" />
                 </div>
                 <span class="text-[11px] font-mono text-emerald-400 uppercase tracking-wider mb-1">02 &middot; Interdisciplinary Collaboration &amp; Testing</span>
                 <h4 class="text-base font-semibold text-white mb-2">Co-Designing with PhD Researchers</h4>
@@ -346,8 +385,8 @@
 
               <!-- Phase 3: Industry Visits -->
               <div class="p-4 rounded-xl bg-[#090e1a] border border-slate-800/80 flex flex-col">
-                <div class="img-frame aspect-video mb-4" onclick="openLightbox('assets\industry-collab.png', 'Industry visits and technical discussions during the SPPU internship')">
-                  <img src="assets\industry-collab.png" alt="Industry Visit" data-label="assets/industry-visit.jpg (Industry Visit Photo)" onerror="handleImgError(this)" />
+                <div class="img-frame aspect-video mb-4" onclick="openLightbox('assets/industry-collab.png', 'Industry visits and technical discussions during the SPPU internship')">
+                  <img src="assets/industry-collab.png" alt="Industry Visit" data-label="assets/industry-collab.png (Industry Visit Photo)" onerror="handleImgError(this)" />
                 </div>
                 <span class="text-[11px] font-mono text-amber-400 uppercase tracking-wider mb-1">03 &middot; Industry Visits &amp; Fieldwork</span>
                 <h4 class="text-base font-semibold text-white mb-2">Cross-Disciplinary Exposure</h4>
@@ -357,10 +396,10 @@
               </div>
 
               <!-- Phase 4: Open Field Test (OFT) Tracker (Full-width feature card with GIF) -->
-              <div class="md:col-span-2 p-5 rounded-xl bg-[#090e1a] border border-sky-500/30 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+              <div class="md:col-span-2 p-4 sm:p-5 rounded-xl bg-[#090e1a] border border-sky-500/30 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-center">
                 <div class="lg:col-span-6">
-                  <div class="img-frame aspect-video" onclick="openLightbox('assets\oft-tracker-working.gif', 'Open Field Test (OFT) Tracker — real-time MOG2 silhouette tracking, homography calibration & trajectory analytics')">
-                    <img src="assets\oft-tracker-working.gif" alt="OFT Behavioral Tracker Demo GIF" data-label="assets/oft-tracker.gif (Rat Tracking Demo GIF)" onerror="handleImgError(this)" />
+                  <div class="img-frame aspect-video" onclick="openLightbox('assets/oft-tracker-working.gif', 'Open Field Test (OFT) Tracker — real-time MOG2 silhouette tracking, homography calibration & trajectory analytics')">
+                    <img src="assets/oft-tracker-working.gif" alt="OFT Behavioral Tracker Demo GIF" data-label="assets/oft-tracker-working.gif (Rat Tracking Demo GIF)" onerror="handleImgError(this)" />
                   </div>
                 </div>
                 <div class="lg:col-span-6 flex flex-col">
@@ -391,8 +430,8 @@
 
               <!-- Phase 5: Manuscript Writing -->
               <div class="p-4 rounded-xl bg-[#090e1a] border border-slate-800/80 flex flex-col">
-                <div class="img-frame aspect-video mb-4" onclick="openLightbox('assets\KytoQuant-Paper.png', 'KytoQuant Manuscript submitted to Journal of Neuroscience Methods (Feb 2026)')">
-                  <img src="assets\KytoQuant-Paper.png" alt="KytoQuant Manuscript" data-label="assets/kytoquant-paper.jpg (Paper Figure / Manuscript Preview)" onerror="handleImgError(this)" />
+                <div class="img-frame aspect-video mb-4" onclick="openLightbox('assets/KytoQuant-Paper.png', 'KytoQuant Manuscript submitted to Journal of Neuroscience Methods (Feb 2026)')">
+                  <img src="assets/KytoQuant-Paper.png" alt="KytoQuant Manuscript" data-label="assets/KytoQuant-Paper.png (Paper Figure / Manuscript Preview)" onerror="handleImgError(this)" />
                 </div>
                 <span class="text-[11px] font-mono text-purple-400 uppercase tracking-wider mb-1">05 &middot; Manuscript Writing &middot; Feb 2026</span>
                 <h4 class="text-base font-semibold text-white mb-2">Journal of Neuroscience Methods</h4>
@@ -403,8 +442,8 @@
 
               <!-- Phase 6: IoT Operant Chambers -->
               <div class="p-4 rounded-xl bg-[#090e1a] border border-slate-800/80 flex flex-col">
-                <div class="img-frame aspect-video mb-4" onclick="openLightbox('assets\operant-chamber.jpeg', 'IoT-enabled operant chambers co-designed for real-time behavioral tracking')">
-                  <img src="assets\operant-chamber.jpeg" alt="IoT Operant Chamber" data-label="assets/operant-chamber.jpg (IoT Hardware Build Photo)" onerror="handleImgError(this)" />
+                <div class="img-frame aspect-video mb-4" onclick="openLightbox('assets/operant-chamber.jpeg', 'IoT-enabled operant chambers co-designed for real-time behavioral tracking')">
+                  <img src="assets/operant-chamber.jpeg" alt="IoT Operant Chamber" data-label="assets/operant-chamber.jpeg (IoT Hardware Build Photo)" onerror="handleImgError(this)" />
                 </div>
                 <span class="text-[11px] font-mono text-rose-400 uppercase tracking-wider mb-1">06 &middot; Embedded Systems &amp; IoT</span>
                 <h4 class="text-base font-semibold text-white mb-2">IoT Operant Chambers</h4>
@@ -414,15 +453,15 @@
               </div>
 
               <!-- Phase 7: SNPN India Portal -->
-              <div class="md:col-span-2 p-5 rounded-xl bg-[#090e1a] border border-slate-800/80 grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+              <div class="md:col-span-2 p-4 sm:p-5 rounded-xl bg-[#090e1a] border border-slate-800/80 grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
                 <div class="md:col-span-5">
-                  <div class="img-frame aspect-video" onclick="openLightbox('assets\snpn-portal.png', 'Official web portal for Society for Neuropeptides and Neuroendocrinology (SNPN), India')">
-                    <img src="assets\snpn-portal.png" alt="SNPN India Portal" data-label="assets/snpn-portal.jpg (snpnindia.org Screenshot)" onerror="handleImgError(this)" />
+                  <div class="img-frame aspect-video" onclick="openLightbox('assets/snpn-portal.png', 'Official web portal for Society for Neuropeptides and Neuroendocrinology (SNPN), India')">
+                    <img src="assets/snpn-portal.png" alt="SNPN India Portal" data-label="assets/snpn-portal.png (snpnindia.org Screenshot)" onerror="handleImgError(this)" />
                   </div>
                 </div>
                 <div class="md:col-span-7">
                   <span class="text-[11px] font-mono text-cyan-400 uppercase tracking-wider mb-1 block">07 &middot; Web Deployment</span>
-                  <div class="flex items-center gap-3 mb-2">
+                  <div class="flex flex-wrap items-center gap-3 mb-2">
                     <h4 class="text-base font-semibold text-white">SNPN India Official Portal</h4>
                     <a href="https://snpnindia.org" target="_blank" rel="noopener" class="text-xs font-mono text-sky-400 hover:underline flex items-center gap-1">
                       snpnindia.org <i data-lucide="external-link" class="w-3 h-3"></i>
@@ -438,26 +477,25 @@
           </div>
         </article>
 
-        
         <!-- ========================================================= -->
         <!-- ENTRY 2: 2026 GRADUATION                                  -->
         <!-- ========================================================= -->
         <article class="relative reveal">
           <span class="absolute -left-[23px] sm:-left-[39px] top-2 w-4 h-4 rounded-full bg-indigo-400 ring-4 ring-[#06090f]"></span>
 
-          <div class="flex flex-wrap items-center gap-3 mb-3">
+          <div class="flex flex-wrap items-center gap-2 sm:gap-3 mb-3">
             <span class="font-mono text-xs font-semibold px-3 py-1 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
               May 2026
             </span>
             <span class="font-mono text-xs text-slate-400">Milestone &middot; Education</span>
           </div>
 
-          <div class="rounded-2xl bg-surface border border-slate-800/90 p-6 sm:p-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <div class="rounded-2xl bg-surface border border-slate-800/90 p-4 sm:p-6 md:p-8 grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6 items-center">
             <div class="md:col-span-7">
-              <h3 class="text-2xl font-bold text-white mb-2">
+              <h3 class="text-xl sm:text-2xl font-bold text-white mb-2">
                 Graduated B.Tech in Computer Science &amp; Engineering
               </h3>
-              <p class="text-sm font-mono text-indigo-300 mb-3">
+              <p class="text-xs sm:text-sm font-mono text-indigo-300 mb-3">
                 MIT World Peace University (MIT-WPU), Pune &middot; Sept 2022 – May 2026 &middot; CGPA: 7.72
               </p>
               <p class="text-sm text-slate-300 leading-relaxed mb-4">
@@ -469,8 +507,8 @@
               </div>
             </div>
             <div class="md:col-span-5">
-              <div class="img-frame aspect-[4/3]" onclick="openLightbox('assets\graduation.png', 'B.Tech CSE Graduation — MIT-WPU, Pune (2026)')">
-                <img src="assets\graduation.png" alt="MIT-WPU Graduation 2026" data-label="assets/graduation-2026.jpg (Graduation Photo)" onerror="handleImgError(this)" />
+              <div class="img-frame aspect-[4/3]" onclick="openLightbox('assets/graduation.png', 'B.Tech CSE Graduation — MIT-WPU, Pune (2026)')">
+                <img src="assets/graduation.png" alt="MIT-WPU Graduation 2026" data-label="assets/graduation.png (Graduation Photo)" onerror="handleImgError(this)" />
               </div>
             </div>
           </div>
@@ -482,21 +520,21 @@
         <article class="relative reveal">
           <span class="absolute -left-[23px] sm:-left-[39px] top-2 w-4 h-4 rounded-full bg-amber-400 ring-4 ring-[#06090f]"></span>
 
-          <div class="flex flex-wrap items-center gap-3 mb-3">
+          <div class="flex flex-wrap items-center gap-2 sm:gap-3 mb-3">
             <span class="font-mono text-xs font-semibold px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
               Nov 2025
             </span>
             <span class="font-mono text-xs text-slate-400">Peer-Reviewed Conference Paper &middot; Accepted</span>
           </div>
 
-          <div class="rounded-2xl bg-surface border border-slate-800/90 p-6 sm:p-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <div class="rounded-2xl bg-surface border border-slate-800/90 p-4 sm:p-6 md:p-8 grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6 items-center">
             <div class="md:col-span-5 order-2 md:order-1">
-              <div class="img-frame aspect-[4/3]" onclick="openLightbox('assets\sdps-paper.jpeg', 'SDPS 2025 Accepted Paper — Efficient Video Processing for Perimeter Surveillance')">
-                <img src="assets\sdps-paper.jpeg" alt="SDPS 2025 Research Paper" data-label="assets/sdps-paper.jpg (Paper / Architecture / Certificate)" onerror="handleImgError(this)" />
+              <div class="img-frame aspect-[4/3]" onclick="openLightbox('assets/sdps-paper.jpeg', 'SDPS 2025 Accepted Paper — Efficient Video Processing for Perimeter Surveillance')">
+                <img src="assets/sdps-paper.jpeg" alt="SDPS 2025 Research Paper" data-label="assets/sdps-paper.jpeg (Paper / Architecture / Certificate)" onerror="handleImgError(this)" />
               </div>
             </div>
             <div class="md:col-span-7 order-1 md:order-2">
-              <h3 class="text-2xl font-bold text-white mb-2">
+              <h3 class="text-xl sm:text-2xl font-bold text-white mb-2">
                 Ultra Efficient Video Surveillance Pipeline
               </h3>
               <p class="text-xs text-slate-400 italic mb-3">
@@ -520,7 +558,7 @@
                   <i data-lucide="code-2" class="w-3.5 h-3.5"></i>
                   Source Code
                 </a>
-                <a href="https://drive.google.com/file/d/1q5K7tsC-d2HoLYcyol4papewXq9N-IYH/view?usp=drive_link" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-mono transition">
+                <a href="assets/SDPS2026_Certificate_Efficient_Video_Processing.pdf" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-mono transition">
                   <i data-lucide="award" class="w-3.5 h-3.5"></i>
                   Certificate
                 </a>
@@ -535,16 +573,16 @@
         <article class="relative reveal">
           <span class="absolute -left-[23px] sm:-left-[39px] top-2 w-4 h-4 rounded-full bg-emerald-400 ring-4 ring-[#06090f]"></span>
 
-          <div class="flex flex-wrap items-center gap-3 mb-3">
+          <div class="flex flex-wrap items-center gap-2 sm:gap-3 mb-3">
             <span class="font-mono text-xs font-semibold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
               Aug 2025 – Oct 2025
             </span>
             <span class="font-mono text-xs text-slate-400">IndoAI &middot; Pune, India</span>
           </div>
 
-          <div class="rounded-2xl bg-surface border border-slate-800/90 p-6 sm:p-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <div class="rounded-2xl bg-surface border border-slate-800/90 p-4 sm:p-6 md:p-8 grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6 items-center">
             <div class="md:col-span-7">
-              <h3 class="text-2xl font-bold text-white mb-2">
+              <h3 class="text-xl sm:text-2xl font-bold text-white mb-2">
                 Machine Learning Intern — Edge Computer Vision
               </h3>
               <p class="text-sm text-slate-300 leading-relaxed mb-4">
@@ -562,8 +600,8 @@
               </div>
             </div>
             <div class="md:col-span-5">
-              <div class="img-frame aspect-[4/3]" onclick="openLightbox('assets\indoai-edge.jpeg', 'Edge CV deployment on Raspberry Pi at IndoAI, Pune')">
-                <img src="assets\indoai-edge.jpeg" alt="IndoAI Edge CV Setup" data-label="assets\indoai-edge.jpeg (Raspberry Pi / IndoAI Photo)" onerror="handleImgError(this)" />
+              <div class="img-frame aspect-[4/3]" onclick="openLightbox('assets/indoai-edge.jpeg', 'Edge CV deployment on Raspberry Pi at IndoAI, Pune')">
+                <img src="assets/indoai-edge.jpeg" alt="IndoAI Edge CV Setup" data-label="assets/indoai-edge.jpeg (Raspberry Pi / IndoAI Photo)" onerror="handleImgError(this)" />
               </div>
             </div>
           </div>
@@ -573,7 +611,7 @@
         <!-- ENTRY 5: DSA & PROBLEM SOLVING (COMPACT)                  -->
         <!-- ========================================================= -->
         <article class="relative reveal">
-          <span class="absolute -left-[23px] sm:-left-[39px] top-2 w-3.5 h-3.5 rounded-full bg-slate-500 ring-4 ring-[#06090f]"></span>
+          <span class="absolute -left-[22px] sm:-left-[38px] top-2 w-3.5 h-3.5 rounded-full bg-slate-500 ring-4 ring-[#06090f]"></span>
 
           <div class="flex flex-wrap items-center gap-2.5 mb-2">
             <span class="font-mono text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
@@ -602,16 +640,16 @@
               </div>
             </div>
 
-            <!-- Compact 3-Image Row (Clickable for Full-Size Lightbox) -->
+            <!-- Compact 3-Image Row -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div class="img-frame aspect-[16/9] bg-white" onclick="openLightbox('assets\leetcode-profile.png', 'LeetCode Dashboard — 259 solved across DSA (C++), SQL, and Pandas (3 badges)')">
-                <img src="assets\leetcode-profile.png" alt="LeetCode Dashboard" data-label="assets/leetcode-dashboard.jpg" onerror="handleImgError(this)" />
+              <div class="img-frame aspect-[16/9] bg-white" onclick="openLightbox('assets/leetcode-profile.png', 'LeetCode Dashboard — 259 solved across DSA (C++), SQL, and Pandas (3 badges)')">
+                <img src="assets/leetcode-profile.png" alt="LeetCode Dashboard" data-label="assets/leetcode-profile.png" onerror="handleImgError(this)" />
               </div>
-              <div class="img-frame aspect-[16/9] bg-white" onclick="openLightbox('assets\algozentih-profile.png', 'AlgoZenith DSA Training — 157 solved (52 Novice, 39 Easy, 49 Medium, 17 Hard)')">
-                <img src="assets\algozentih-profile.png" alt="AlgoZenith Dashboard" data-label="assets/algozenith-dashboard.jpg" onerror="handleImgError(this)" />
+              <div class="img-frame aspect-[16/9] bg-white" onclick="openLightbox('assets/algozentih-profile.png', 'AlgoZenith DSA Training — 157 solved (52 Novice, 39 Easy, 49 Medium, 17 Hard)')">
+                <img src="assets/algozentih-profile.png" alt="AlgoZenith Dashboard" data-label="assets/algozentih-profile.png" onerror="handleImgError(this)" />
               </div>
-              <div class="img-frame aspect-[16/9] bg-white" onclick="openLightbox('assets\hackerrank-profile.png', 'HackerRank Badges — Problem Solving (4★), C (4★), Python (2★), Java (1★)')">
-                <img src="assets\hackerrank-profile.png" alt="HackerRank Badges" data-label="assets/hackerrank-badges.png" onerror="handleImgError(this)" />
+              <div class="img-frame aspect-[16/9] bg-white" onclick="openLightbox('assets/hackerrank-profile.png', 'HackerRank Badges — Problem Solving (4★), C (4★), Python (2★), Java (1★)')">
+                <img src="assets/hackerrank-profile.png" alt="HackerRank Badges" data-label="assets/hackerrank-profile.png" onerror="handleImgError(this)" />
               </div>
             </div>
 
@@ -625,12 +663,11 @@
           </div>
         </article>
 
-
       </div>
     </section>
 
     <!-- Technical Stack & Coding Profiles -->
-    <section id="skills" class="py-16 border-t border-slate-800/80 grid grid-cols-1 md:grid-cols-3 gap-10 reveal">
+    <section id="skills" class="py-12 sm:py-16 border-t border-slate-800/80 grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-10 reveal">
       <div class="md:col-span-2">
         <span class="font-mono text-xs text-sky-400 uppercase tracking-widest">Capabilities</span>
         <h2 class="text-2xl font-bold text-white mt-1 mb-6">Technical Stack</h2>
@@ -675,22 +712,22 @@
     </section>
 
     <!-- Footer / Contact -->
-    <section id="contact" class="pt-16 border-t border-slate-800/80 text-center reveal">
-      <h2 class="text-3xl sm:text-4xl font-bold text-white mb-3">Let's work together.</h2>
+    <section id="contact" class="pt-12 sm:pt-16 border-t border-slate-800/80 text-center reveal">
+      <h2 class="text-2xl sm:text-4xl font-bold text-white mb-3">Let's work together.</h2>
       <p class="text-slate-400 max-w-xl mx-auto mb-8 text-sm sm:text-base">
         Looking for a fresher who can take a research idea from raw data and firmware all the way to a deployed, documented product? Reach out directly.
       </p>
-      <div class="flex flex-wrap justify-center gap-4">
-        <a href="mailto:aditya.subhedar1@gmail.com" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-sm transition">
-          <i data-lucide="mail" class="w-4 h-4"></i>
+      <div class="flex flex-col sm:flex-row justify-center items-stretch sm:items-center gap-3 sm:gap-4 max-w-md sm:max-w-none mx-auto">
+        <a href="mailto:aditya.subhedar1@gmail.com" class="inline-flex justify-center items-center gap-2 px-6 py-3 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-sm transition break-all">
+          <i data-lucide="mail" class="w-4 h-4 shrink-0"></i>
           aditya.subhedar1@gmail.com
         </a>
-        <a href="tel:+919372163641" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-surface hover:bg-surfaceHover text-slate-200 border border-slate-700 text-sm transition">
-          <i data-lucide="phone" class="w-4 h-4"></i>
+        <a href="tel:+919372163641" class="inline-flex justify-center items-center gap-2 px-6 py-3 rounded-lg bg-surface hover:bg-surfaceHover text-slate-200 border border-slate-700 text-sm transition">
+          <i data-lucide="phone" class="w-4 h-4 shrink-0"></i>
           +91-9372163641
         </a>
       </div>
-      <footer class="mt-16 pt-8 border-t border-slate-800/60 text-xs text-slate-500 font-mono">
+      <footer class="mt-14 sm:mt-16 pt-8 border-t border-slate-800/60 text-xs text-slate-500 font-mono">
         &copy; <span id="year"></span> Aditya Subhedar &middot; Hosted on GitHub Pages
       </footer>
     </section>
@@ -699,18 +736,32 @@
 
   <!-- Full-Screen Lightbox Modal -->
   <div id="lightbox" class="fixed inset-0 z-[100] hidden bg-black/90 backdrop-blur-sm items-center justify-center p-4" onclick="closeLightbox()">
-    <button class="absolute top-5 right-6 text-slate-300 hover:text-white" aria-label="Close">
+    <button class="absolute top-4 right-4 sm:top-5 sm:right-6 p-2 text-slate-300 hover:text-white" aria-label="Close">
       <i data-lucide="x" class="w-7 h-7"></i>
     </button>
     <div class="max-w-5xl w-full flex flex-col items-center" onclick="event.stopPropagation()">
-      <img id="lightboxImg" src="" alt="" class="max-h-[80vh] w-auto rounded-lg border border-slate-700 shadow-2xl" />
-      <p id="lightboxCaption" class="mt-4 text-sm text-slate-300 font-mono text-center"></p>
+      <img id="lightboxImg" src="" alt="" class="max-h-[78vh] w-auto max-w-full rounded-lg border border-slate-700 shadow-2xl" />
+      <p id="lightboxCaption" class="mt-4 text-xs sm:text-sm text-slate-300 font-mono text-center px-2"></p>
     </div>
   </div>
 
   <script>
     lucide.createIcons();
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      menuBtn.setAttribute('aria-expanded', String(!isHidden));
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
 
     // Clean placeholder when an image hasn't been uploaded to /assets/ yet
     function handleImgError(img) {
@@ -723,7 +774,7 @@
             <circle cx="8.5" cy="8.5" r="1.5"></circle>
             <polyline points="21 15 16 10 5 21"></polyline>
           </svg>
-          <span class="text-[11px] font-mono text-slate-400">${label}</span>
+          <span class="text-[11px] font-mono text-slate-400 break-all">${label}</span>
         </div>
       `;
       parent.style.cursor = 'default';
@@ -737,11 +788,13 @@
       document.getElementById('lightboxCaption').textContent = caption;
       lb.classList.remove('hidden');
       lb.classList.add('flex');
+      document.body.style.overflow = 'hidden';
     }
     function closeLightbox() {
       const lb = document.getElementById('lightbox');
       lb.classList.add('hidden');
       lb.classList.remove('flex');
+      document.body.style.overflow = '';
     }
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closeLightbox();
@@ -754,25 +807,10 @@
           entry.target.classList.add('visible');
         }
       });
-    }, { threshold: 0.1 });
+    }, { threshold: 0.08 });
 
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
   </script>
 </body>
 </html>
-
-
-<!-- 
-```[cite: 1]
-
----
-
-### How to Host It on GitHub Pages
-
-1. Create a new public repository on GitHub named **`aditya-subhedar.github.io`** (matching your username).
-2. Save the code above as **`index.html`** and upload it to the root of that repository.
-3. Upload your resume PDF into the same repository and name it **`Aditya_Subhedar_Resume.pdf`** so the **Resume PDF** button works directly[cite: 1].
-4. Go to **Settings → Pages → Build and deployment**, set **Branch** to `main` (and folder to `/ (root)`), and click **Save**.
-5. Your site will be live at `[https://aditya-subhedar.github.io](https://aditya-subhedar.github.io)` within a couple of minutes.
-
-Once you have the direct GitHub repository links for **KytoQuant** and your **SDPS surveillance pipeline**, replace the generic `[https://github.com/aditya-subhedar](https://github.com/aditya-subhedar)` links on those two project cards with the exact repo URLs. Do you also want to add a dark/light mode toggle or a section with project architecture diagrams/screenshots later? -->
+```[cite: 15]
