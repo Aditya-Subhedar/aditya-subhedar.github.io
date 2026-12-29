@@ -266,7 +266,7 @@
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 sm:mb-14">
         <div>
           <span class="font-mono text-xs text-sky-400 uppercase tracking-widest">Chronological Archive</span>
-          <h2 class="text-2xl sm:text-4xl font-bold text-white mt-2">My Journey (2024 – 2026)</h2>
+          <h2 class="text-2xl sm:text-4xl font-bold text-white mt-2">My Journey (2020 – 2026)</h2>
           <p class="text-sm text-slate-400 mt-2 max-w-xl">
             Every major milestone, workplace, hardware build, software release, and publication in reverse chronological order. Tap or click any image to inspect full-size.
           </p>
@@ -312,10 +312,23 @@
               <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-300 border border-emerald-500/25">IISER Pune</span>
             </div>
 
-            <!-- Hero Workplace Banner -->
-            <div class="img-frame aspect-video sm:aspect-[21/9] mb-6 sm:mb-8" onclick="openLightbox('assets/sppu-lab.jpeg', 'Department of Biotechnology, Savitribai Phule Pune University (SPPU), Pune')">
-              <img src="assets/sppu-lab.jpeg" alt="SPPU Biotechnology Lab" data-label="assets/sppu-lab.jpeg (SPPU Campus / Lab Photo)" onerror="handleImgError(this)" />
-              <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent p-3 sm:p-4">
+            <!-- Hero Workplace 3-Image Collage -->
+            <div class="relative rounded-xl overflow-hidden border border-slate-800/80 mb-6 sm:mb-8">
+              <div class="grid grid-cols-1 md:grid-cols-2 md:grid-rows-2 gap-1.5 bg-[#06090f] md:h-[540px] lg:h-[600px]">
+                <!-- Left Tall Photo -->
+                <div class="img-frame !rounded-none !border-0 md:row-span-2 aspect-[3/4] md:aspect-auto h-full" onclick="openLightbox('assets/sppu-main.jpg', 'Department of Biotechnology, Savitribai Phule Pune University (SPPU), Pune')">
+                  <img src="assets\SPPU-main.jpeg" alt="SPPU Main Building Team Photo" data-label="assets/sppu-main.jpg (Left Tall Photo)" onerror="handleImgError(this)" />
+                </div>
+                <!-- Top Right Photo -->
+                <div class="img-frame !rounded-none !border-0 aspect-[4/3] md:aspect-auto h-full" onclick="openLightbox('assets/sppu-team.jpg', 'Research Lab Team at Dept. of Biotechnology, SPPU')">
+                  <img src="assets\SPPU-biotech-dept.jpeg" alt="SPPU Lab Team Group Photo" data-label="assets/sppu-team.jpg (Top Right Photo)" onerror="handleImgError(this)" />
+                </div>
+                <!-- Bottom Right Photo -->
+                <div class="img-frame !rounded-none !border-0 aspect-[4/3] md:aspect-auto h-full" onclick="openLightbox('assets/sppu-demo.jpg', 'Live software walkthrough and discussion inside the SPPU lab')">
+                  <img src="assets\SPPU-team.jpg" alt="SPPU Lab Software Walkthrough" data-label="assets/sppu-demo.jpg (Bottom Right Photo)" onerror="handleImgError(this)" />
+                </div>
+              </div>
+              <div class="pointer-events-none absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent p-3 sm:p-4">
                 <p class="text-[11px] sm:text-xs font-mono text-slate-200">📍 Department of Biotechnology, SPPU, Pune — Interdisciplinary Research Base</p>
               </div>
             </div>
@@ -349,19 +362,19 @@
                   </div>
                 </div>
 
-                <!-- 2x2 Image Grid (Tab 1 & Tab 2 Focus) -->
+                <!-- 2x2 Image Grid (16:10 Fit) -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-                  <div class="img-frame aspect-video" onclick="openLightbox('assets/KytoQuant-UI.tif', 'Tab 1: Microscope Image Preprocessing — Proprietary OME, CZI, LIF, ND2 loading & Z-stack control')">
-                    <img src="assets/KytoQuant-UI.tif" alt="KytoQuant Tab 1 Preprocessing UI" data-label="assets/KytoQuant-UI.tif (Tab 1: Preprocessing)" onerror="handleImgError(this)" />
+                  <div class="img-frame aspect-[16/10] w-full bg-slate-950/60" onclick="openLightbox('assets/KytoQuant-UI.tif', 'Tab 1: Microscope Image Preprocessing — Proprietary OME, CZI, LIF, ND2 loading & Z-stack control')">
+                    <img src="assets/KytoQuant-UI.tif" alt="KytoQuant Tab 1 Preprocessing UI" class="w-full h-full !object-contain" data-label="assets/KytoQuant-UI.tif (Tab 1: Preprocessing)" onerror="handleImgError(this)" />
                   </div>
-                  <div class="img-frame aspect-video" onclick="openLightbox('assets/KytoQuant-Tab1.tif', 'Tab 1: Adaptive Hybrid Rendering — Deep zoom & smooth panning without lag')">
-                    <img src="assets/KytoQuant-Tab1.tif" alt="KytoQuant Tab 1 Viewport" data-label="assets/KytoQuant-Tab1.tif (Tab 1: Zoom / Z-Stack)" onerror="handleImgError(this)" />
+                  <div class="img-frame aspect-[16/10] w-full bg-slate-950/60" onclick="openLightbox('assets/KytoQuant-Tab1.tif', 'Tab 1: Adaptive Hybrid Rendering — Deep zoom & smooth panning without lag')">
+                    <img src="assets/KytoQuant-Tab1.tif" alt="KytoQuant Tab 1 Viewport" class="w-full h-full !object-contain" data-label="assets/KytoQuant-Tab1.tif (Tab 1: Zoom / Z-Stack)" onerror="handleImgError(this)" />
                   </div>
-                  <div class="img-frame aspect-video" onclick="openLightbox('assets/KytoQuant-Tab2.tif', 'Tab 2: Automated Segmentation — Otsu, EDT+Watershed & DoG+Top Hat with real-time sliders')">
-                    <img src="assets/KytoQuant-Tab2.tif" alt="KytoQuant Tab 2 Segmentation" data-label="assets/KytoQuant-Tab2.tif (Tab 2: Segmentation UI)" onerror="handleImgError(this)" />
+                  <div class="img-frame aspect-[16/10] w-full bg-slate-950/60" onclick="openLightbox('assets/KytoQuant-Tab2.tif', 'Tab 2: Automated Segmentation — Otsu, EDT+Watershed & DoG+Top Hat with real-time sliders')">
+                    <img src="assets/KytoQuant-Tab2.tif" alt="KytoQuant Tab 2 Segmentation" class="w-full h-full !object-contain" data-label="assets/KytoQuant-Tab2.tif (Tab 2: Segmentation UI)" onerror="handleImgError(this)" />
                   </div>
-                  <div class="img-frame aspect-video" onclick="openLightbox('assets/KytoQuant-Tab2-ROI.png', 'Tab 2: Precision Manual Editing & Export — Lasso Fill, ROI indexing & Excel/CSV output')">
-                    <img src="assets/KytoQuant-Tab2-ROI.png" alt="KytoQuant Tab 2 Manual Tools" data-label="assets/KytoQuant-Tab2-ROI.png (Tab 2: ROI / Manual Tools)" onerror="handleImgError(this)" />
+                  <div class="img-frame aspect-[16/10] w-full bg-slate-950/60" onclick="openLightbox('assets/KytoQuant-Tab2-ROI.png', 'Tab 2: Precision Manual Editing & Export — Lasso Fill, ROI indexing & Excel/CSV output')">
+                    <img src="assets/KytoQuant-Tab2-ROI.png" alt="KytoQuant Tab 2 Manual Tools" class="w-full h-full !object-contain" data-label="assets/KytoQuant-Tab2-ROI.png (Tab 2: ROI / Manual Tools)" onerror="handleImgError(this)" />
                   </div>
                 </div>
 
@@ -418,8 +431,8 @@
 
               <!-- Phase 2: User Testing & PhD Collaboration -->
               <div class="p-4 rounded-xl bg-[#090e1a] border border-slate-800/80 flex flex-col">
-                <div class="img-frame aspect-video mb-4" onclick="openLightbox('assets/KytoQuant-testing.jpg', 'Iterative user testing and requirement gathering with PhD neuroscience scholars at SPPU')">
-                  <img src="assets/KytoQuant-testing.jpg" alt="KytoQuant User Testing" data-label="assets/KytoQuant-testing.jpg (Lab User Testing Photo)" onerror="handleImgError(this)" />
+                <div class="img-frame aspect-[16/10] w-full bg-slate-950/60 mb-4" onclick="openLightbox('assets/KytoQuant-testing.jpg', 'Iterative user testing and requirement gathering with PhD neuroscience scholars at SPPU')">
+                  <img src="assets/KytoQuant-testing.jpg" alt="KytoQuant User Testing" class="w-full h-full !object-contain" data-label="assets/KytoQuant-testing.jpg (Lab User Testing Photo)" onerror="handleImgError(this)" />
                 </div>
                 <span class="text-[11px] font-mono text-emerald-400 uppercase tracking-wider mb-1">02 &middot; Interdisciplinary Collaboration &amp; Testing</span>
                 <h4 class="text-base font-semibold text-white mb-2">Co-Designing with PhD Researchers</h4>
@@ -430,8 +443,8 @@
 
               <!-- Phase 3: Industry Visits -->
               <div class="p-4 rounded-xl bg-[#090e1a] border border-slate-800/80 flex flex-col">
-                <div class="img-frame aspect-video mb-4" onclick="openLightbox('assets/industry-collab.png', 'Industry visits and technical discussions during the SPPU internship')">
-                  <img src="assets/industry-collab.png" alt="Industry Visit" data-label="assets/industry-collab.png (Industry Visit Photo)" onerror="handleImgError(this)" />
+                <div class="img-frame aspect-[16/10] w-full bg-slate-950/60 mb-4" onclick="openLightbox('assets/industry-collab.png', 'Industry visits and technical discussions during the SPPU internship')">
+                  <img src="assets/industry-collab.png" alt="Industry Visit" class="w-full h-full !object-contain" data-label="assets/industry-collab.png (Industry Visit Photo)" onerror="handleImgError(this)" />
                 </div>
                 <span class="text-[11px] font-mono text-amber-400 uppercase tracking-wider mb-1">03 &middot; Industry Visits &amp; Fieldwork</span>
                 <h4 class="text-base font-semibold text-white mb-2">Cross-Disciplinary Exposure</h4>
@@ -443,8 +456,8 @@
               <!-- Phase 4: Open Field Test (OFT) Tracker (Full-width feature card with GIF) -->
               <div class="md:col-span-2 p-4 sm:p-5 rounded-xl bg-[#090e1a] border border-sky-500/30 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-center">
                 <div class="lg:col-span-6">
-                  <div class="img-frame aspect-video" onclick="openLightbox('assets/oft-tracker-working.gif', 'Open Field Test (OFT) Tracker — real-time MOG2 silhouette tracking, homography calibration & trajectory analytics')">
-                    <img src="assets/oft-tracker-working.gif" alt="OFT Behavioral Tracker Demo GIF" data-label="assets/oft-tracker-working.gif (Rat Tracking Demo GIF)" onerror="handleImgError(this)" />
+                  <div class="img-frame aspect-[16/10] w-full bg-slate-950/60" onclick="openLightbox('assets/oft-tracker-working.gif', 'Open Field Test (OFT) Tracker — real-time MOG2 silhouette tracking, homography calibration & trajectory analytics')">
+                    <img src="assets/oft-tracker-working.gif" alt="OFT Behavioral Tracker Demo GIF" class="w-full h-full !object-contain" data-label="assets/oft-tracker-working.gif (Rat Tracking Demo GIF)" onerror="handleImgError(this)" />
                   </div>
                 </div>
                 <div class="lg:col-span-6 flex flex-col">
@@ -475,8 +488,8 @@
 
               <!-- Phase 5: Manuscript Writing -->
               <div class="p-4 rounded-xl bg-[#090e1a] border border-slate-800/80 flex flex-col">
-                <div class="img-frame aspect-video mb-4" onclick="openLightbox('assets/KytoQuant-Paper.png', 'KytoQuant Manuscript submitted to Journal of Neuroscience Methods (Feb 2026)')">
-                  <img src="assets/KytoQuant-Paper.png" alt="KytoQuant Manuscript" data-label="assets/KytoQuant-Paper.png (Paper Figure / Manuscript Preview)" onerror="handleImgError(this)" />
+                <div class="img-frame aspect-[16/10] w-full bg-slate-950/60 mb-4" onclick="openLightbox('assets/KytoQuant-Paper.png', 'KytoQuant Manuscript submitted to Journal of Neuroscience Methods (Feb 2026)')">
+                  <img src="assets/KytoQuant-Paper.png" alt="KytoQuant Manuscript" class="w-full h-full !object-contain" data-label="assets/KytoQuant-Paper.png (Paper Figure / Manuscript Preview)" onerror="handleImgError(this)" />
                 </div>
                 <span class="text-[11px] font-mono text-purple-400 uppercase tracking-wider mb-1">05 &middot; Manuscript Writing &middot; Feb 2026</span>
                 <h4 class="text-base font-semibold text-white mb-2">Journal of Neuroscience Methods</h4>
@@ -487,8 +500,8 @@
 
               <!-- Phase 6: IoT Operant Chambers -->
               <div class="p-4 rounded-xl bg-[#090e1a] border border-slate-800/80 flex flex-col">
-                <div class="img-frame aspect-video mb-4" onclick="openLightbox('assets/operant-chamber.jpeg', 'IoT-enabled operant chambers co-designed for real-time behavioral tracking')">
-                  <img src="assets/operant-chamber.jpeg" alt="IoT Operant Chamber" data-label="assets/operant-chamber.jpeg (IoT Hardware Build Photo)" onerror="handleImgError(this)" />
+                <div class="img-frame aspect-[16/10] w-full bg-slate-950/60 mb-4" onclick="openLightbox('assets/operant-chamber.jpeg', 'IoT-enabled operant chambers co-designed for real-time behavioral tracking')">
+                  <img src="assets/operant-chamber.jpeg" alt="IoT Operant Chamber" class="w-full h-full !object-contain" data-label="assets/operant-chamber.jpeg (IoT Hardware Build Photo)" onerror="handleImgError(this)" />
                 </div>
                 <span class="text-[11px] font-mono text-rose-400 uppercase tracking-wider mb-1">06 &middot; Embedded Systems &amp; IoT</span>
                 <h4 class="text-base font-semibold text-white mb-2">IoT Operant Chambers</h4>
@@ -500,8 +513,8 @@
               <!-- Phase 7: SNPN India Portal -->
               <div class="md:col-span-2 p-4 sm:p-5 rounded-xl bg-[#090e1a] border border-slate-800/80 grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
                 <div class="md:col-span-5">
-                  <div class="img-frame aspect-video" onclick="openLightbox('assets/snpn-portal.png', 'Official web portal for Society for Neuropeptides and Neuroendocrinology (SNPN), India')">
-                    <img src="assets/snpn-portal.png" alt="SNPN India Portal" data-label="assets/snpn-portal.png (snpnindia.org Screenshot)" onerror="handleImgError(this)" />
+                  <div class="img-frame aspect-[16/10] w-full bg-slate-950/60" onclick="openLightbox('assets/snpn-portal.png', 'Official web portal for Society for Neuropeptides and Neuroendocrinology (SNPN), India')">
+                    <img src="assets/snpn-portal.png" alt="SNPN India Portal" class="w-full h-full !object-contain" data-label="assets/snpn-portal.png (snpnindia.org Screenshot)" onerror="handleImgError(this)" />
                   </div>
                 </div>
                 <div class="md:col-span-7">
@@ -518,6 +531,198 @@
                 </div>
               </div>
 
+            </div>
+          </div>
+        </article>
+
+        <!-- ========================================================= -->
+        <!-- ENTRY 2B: B.TECH DEGREE, GPA COMEBACK & COURSEWORK        -->
+        <!-- ========================================================= -->
+        <article class="relative reveal">
+          <span class="absolute -left-[22px] sm:-left-[38px] top-2 w-3.5 h-3.5 rounded-full bg-indigo-400 ring-4 ring-[#06090f]"></span>
+
+          <div class="flex flex-wrap items-center gap-2.5 mb-2">
+            <span class="font-mono text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+              Oct 2026
+            </span>
+            <span class="font-mono text-[11px] text-slate-500">Convocation &middot; Official Degree Conferred</span>
+          </div>
+
+          <div class="rounded-2xl bg-surface/80 border border-slate-800/80 p-4 sm:p-6 flex flex-col gap-6">
+            <!-- Main Split: Left (Text + Graph) | Right (Prominent Degree) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+              <!-- Left Column: Degree Text + Academic Trajectory Graph -->
+              <div class="lg:col-span-8 flex flex-col justify-between gap-5">
+                <div>
+                  <h3 class="text-xl sm:text-2xl font-semibold text-white mb-2">
+                    B.Tech Degree — Computer Science &amp; Engineering
+                  </h3>
+                  <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-3">
+                    Officially conferred the degree of <strong class="text-white">Bachelor of Technology (Computer Science and Engineering)</strong> on <strong class="text-white">24 October 2026</strong> by <strong class="text-white">Dr. Vishwanath Karad MIT World Peace University, Pune</strong> with a <strong class="text-white">7.72 CGPA</strong>.
+                  </p>
+                  <div class="flex flex-wrap gap-1.5 text-[10px] font-mono text-slate-400">
+                    <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800">CGPA: 7.72</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800">Sem 8 GPA: 10.00</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800">Conferred: 24 Oct 2026</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800">PRN: 1032222385</span>
+                  </div>
+                </div>
+
+                <!-- Academic Trajectory Line Graph -->
+                <div class="p-4 rounded-xl bg-[#090e1a] border border-slate-800/90 flex-1 flex flex-col justify-between">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div>
+                      <h4 class="text-xs font-mono uppercase tracking-wider text-sky-400">Academic Trajectory (Sem 1 – Sem 8)</h4>
+                      <p class="text-[11px] text-slate-400 mt-0.5">
+                        Solid start in <span class="text-slate-300">Sem 1</span>, a tough personal period across <span class="text-rose-300">Sem 2–4</span>, followed by a strong comeback from <span class="text-emerald-300">Sem 5–8</span>.
+                      </p>
+                    </div>
+                    <div class="flex items-center gap-3 text-[10px] font-mono text-slate-400">
+                      <span class="inline-flex items-center gap-1.5">
+                        <span class="w-2.5 h-0.5 bg-sky-400 rounded"></span> Sem GPA
+                      </span>
+                      <span class="inline-flex items-center gap-1.5">
+                        <span class="w-2.5 h-0.5 border-b-2 border-dashed border-emerald-400"></span> CGPA
+                      </span>
+                    </div>
+                  </div>
+
+                  <!-- Responsive Inline SVG Line Chart -->
+                  <div class="w-full overflow-x-auto">
+                    <svg viewBox="0 0 640 215" class="w-full h-auto min-w-[300px]" role="img" aria-label="Semester GPA and CGPA Line Graph from Sem 1 to Sem 8">
+                      <!-- Highlight Zones -->
+                      <!-- Sem 1: Normal baseline (no heavy tint) -->
+                      <!-- Sem 2–4: Tough Period (Personal Challenges) -->
+                      <rect x="102" y="16" width="228" height="156" rx="6" fill="rgba(244, 63, 94, 0.06)" stroke="rgba(244, 63, 94, 0.2)" stroke-dasharray="3 3" />
+                      <text x="216" y="30" text-anchor="middle" fill="#fda4af" font-size="8.5" font-family="JetBrains Mono, monospace">TOUGH PERIOD (SEM 2–4)</text>
+                      <text x="216" y="40" text-anchor="middle" fill="#94a3b8" font-size="7.5" font-family="Inter, sans-serif">Personal challenges</text>
+
+                      <!-- Sem 5–8: Comeback -->
+                      <rect x="336" y="16" width="286" height="156" rx="6" fill="rgba(16, 185, 129, 0.06)" stroke="rgba(16, 185, 129, 0.2)" stroke-dasharray="3 3" />
+                      <text x="479" y="30" text-anchor="middle" fill="#6ee7b7" font-size="8.5" font-family="JetBrains Mono, monospace">COMEBACK (SEM 5–8)</text>
+
+                      <!-- Horizontal Grid Lines (6, 7, 8, 9, 10) -->
+                      <g stroke="rgba(148,163,184,0.12)" stroke-width="1">
+                        <line x1="42" y1="30"  x2="622" y2="30"  />
+                        <line x1="42" y1="60"  x2="622" y2="60"  />
+                        <line x1="42" y1="90"  x2="622" y2="90"  />
+                        <line x1="42" y1="120" x2="622" y2="120" />
+                        <line x1="42" y1="150" x2="622" y2="150" />
+                      </g>
+
+                      <!-- Y-Axis Labels -->
+                      <g fill="#64748b" font-size="9" font-family="JetBrains Mono, monospace" text-anchor="end">
+                        <text x="34" y="33">10</text>
+                        <text x="34" y="63">9</text>
+                        <text x="34" y="93">8</text>
+                        <text x="34" y="123">7</text>
+                        <text x="34" y="153">6</text>
+                      </g>
+
+                      <!-- Area Fill Under Semester GPA -->
+                      <defs>
+                        <linearGradient id="sgpaArea" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22" />
+                          <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+                        </linearGradient>
+                      </defs>
+                      <polygon
+                        fill="url(#sgpaArea)"
+                        points="60,86.1 138,117.3 216,146.7 294,108.6 372,74.1 450,88.8 528,76.8 606,30 606,172 60,172"
+                      />
+
+                      <!-- CGPA Line (Dashed Emerald) -->
+                      <polyline
+                        fill="none"
+                        stroke="#34d399"
+                        stroke-width="2"
+                        stroke-dasharray="4 3"
+                        points="60,86.1 138,101.1 216,117.9 294,115.5 372,108.9 450,105.6 528,102.3 606,98.4"
+                      />
+
+                      <!-- Semester GPA Line (Solid Sky) -->
+                      <polyline
+                        fill="none"
+                        stroke="#38bdf8"
+                        stroke-width="2.5"
+                        stroke-linejoin="round"
+                        stroke-linecap="round"
+                        points="60,86.1 138,117.3 216,146.7 294,108.6 372,74.1 450,88.8 528,76.8 606,30"
+                      />
+
+                      <!-- Data Points -->
+                      <g stroke="#090e1a" stroke-width="2">
+                        <circle cx="60"  cy="86.1"  r="4"   fill="#38bdf8" />
+                        <circle cx="138" cy="117.3" r="4"   fill="#fb7185" />
+                        <circle cx="216" cy="146.7" r="4"   fill="#fb7185" />
+                        <circle cx="294" cy="108.6" r="4"   fill="#fb7185" />
+                        <circle cx="372" cy="74.1"  r="4"   fill="#34d399" />
+                        <circle cx="450" cy="88.8"  r="4"   fill="#34d399" />
+                        <circle cx="528" cy="76.8"  r="4"   fill="#34d399" />
+                        <circle cx="606" cy="30"    r="4.5" fill="#34d399" />
+                      </g>
+
+                      <!-- Data Labels -->
+                      <g font-size="9.5" font-family="JetBrains Mono, monospace" text-anchor="middle" font-weight="600">
+                        <text x="60"  y="76"  fill="#e2e8f0">8.13</text>
+                        <text x="138" y="131" fill="#fda4af">7.09</text>
+                        <text x="216" y="161" fill="#fda4af">6.11</text>
+                        <text x="294" y="99"  fill="#fda4af">7.38</text>
+                        <text x="372" y="64"  fill="#6ee7b7">8.53</text>
+                        <text x="450" y="79"  fill="#6ee7b7">8.04</text>
+                        <text x="528" y="67"  fill="#6ee7b7">8.44</text>
+                        <text x="606" y="21"  fill="#6ee7b7">10.0</text>
+                      </g>
+
+                      <!-- X-Axis Semester Labels -->
+                      <g fill="#94a3b8" font-size="9.5" font-family="JetBrains Mono, monospace" text-anchor="middle">
+                        <text x="60"  y="194">Sem 1</text>
+                        <text x="138" y="194">Sem 2</text>
+                        <text x="216" y="194">Sem 3</text>
+                        <text x="294" y="194">Sem 4</text>
+                        <text x="372" y="194">Sem 5</text>
+                        <text x="450" y="194">Sem 6</text>
+                        <text x="528" y="194">Sem 7</text>
+                        <text x="606" y="194">Sem 8</text>
+                      </g>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Column: Prominent Full-Height Degree Certificate -->
+              <div class="lg:col-span-4 flex">
+                <div class="img-frame w-full min-h-[340px] lg:min-h-0 bg-white flex items-center justify-center p-1.5 shadow-xl shadow-indigo-950/30" onclick="openLightbox('assets/CSE-Degree.jpg', 'B.Tech in Computer Science and Engineering — MIT-WPU, Pune (Conferred 24 Oct 2026, CGPA 7.72)')">
+                  <img src="assets\CSE-Degree.jpeg" alt="MIT-WPU B.Tech CSE Degree Certificate" class="!object-contain rounded" data-label="assets/CSE-Degree.jpg" onerror="handleImgError(this)" />
+                </div>
+              </div>
+
+            </div>
+
+            <!-- 4-Year Coursework Summary -->
+            <div>
+              <h4 class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-3">
+                Core Coursework (4 Years)
+              </h4>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-[11px] leading-relaxed">
+                <div class="p-3 rounded-lg bg-[#090e1a] border border-slate-800/80">
+                  <span class="text-sky-400 font-mono text-[10px] uppercase block mb-1">AI, Data &amp; Vision</span>
+                  <span class="text-slate-300">Machine Learning, Deep Learning, AI &amp; Expert Systems, Cognitive Computing &amp; NLP, Data Engineering, Computer Graphics &amp; 3D Modelling</span>
+                </div>
+                <div class="p-3 rounded-lg bg-[#090e1a] border border-slate-800/80">
+                  <span class="text-emerald-400 font-mono text-[10px] uppercase block mb-1">Core CS &amp; Systems</span>
+                  <span class="text-slate-300">Data Structures &amp; Advanced DSA, Algorithms (DAA), Operating Systems, DBMS, Computer Networks, Theory of Computation, Compiler Design, HPC</span>
+                </div>
+                <div class="p-3 rounded-lg bg-[#090e1a] border border-slate-800/80">
+                  <span class="text-indigo-400 font-mono text-[10px] uppercase block mb-1">Engineering &amp; Software</span>
+                  <span class="text-slate-300">OOP (C++), Python &amp; Java Programming, Full Stack Dev, Software Engineering, Distributed &amp; Cloud Computing, Cyber Security, Embedded &amp; IoT, Microprocessors</span>
+                </div>
+                <div class="p-3 rounded-lg bg-[#090e1a] border border-slate-800/80">
+                  <span class="text-amber-400 font-mono text-[10px] uppercase block mb-1">Mathematics &amp; Foundation</span>
+                  <span class="text-slate-300">Linear Algebra &amp; Differential Calculus, Discrete Math &amp; Graph Theory, Differential Equations &amp; Transforms, Probability &amp; Statistics, Digital Design, Physics &amp; Chemistry</span>
+                </div>
+              </div>
             </div>
           </div>
         </article>
@@ -781,6 +986,205 @@
             </div>
           </div>
         </article>
+
+        <!-- ========================================================= -->
+        <!-- ENTRY 8: 2023 — CORE FOUNDATIONS (SEM 2 & 3)              -->
+        <!-- ========================================================= -->
+        <article class="relative reveal">
+          <span class="absolute -left-[22px] sm:-left-[38px] top-2 w-3.5 h-3.5 rounded-full bg-slate-500 ring-4 ring-[#06090f]"></span>
+
+          <div class="flex flex-wrap items-center gap-2.5 mb-2">
+            <span class="font-mono text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+              2023
+            </span>
+            <span class="font-mono text-[11px] text-slate-500">Semesters 2 &amp; 3 &middot; Building Core Foundations</span>
+          </div>
+
+          <div class="rounded-xl bg-surface/70 border border-slate-800/80 p-4 sm:p-5 flex flex-col gap-4">
+            <div>
+              <h3 class="text-base font-semibold text-white mb-1">
+                Programming Fundamentals &amp; Engineering Mathematics
+              </h3>
+              <p class="text-xs text-slate-400 leading-relaxed max-w-3xl">
+                Focused year dedicated to mastering computer science fundamentals—C/C++, OOP, discrete mathematics, linear algebra, probability &amp; statistics, and differential equations—laying the mathematical and algorithmic groundwork for future ML and computer vision work.
+              </p>
+            </div>
+
+            <!-- 3-Image Grid (Placeholders ready for your photos/notes) -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="img-frame aspect-[16/10]" onclick="openLightbox('assets/2023-study-1.jpg', 'Core Programming & Fundamentals (2023)')">
+                <img src="assets\study-pic-3.jpg" alt="Programming Fundamentals" data-label="assets/2023-study-1.jpg (Image 1)" onerror="handleImgError(this)" />
+              </div>
+              <div class="img-frame aspect-[16/10]" onclick="openLightbox('assets/2023-study-2.jpg', 'Engineering Mathematics & Problem Solving (2023)')">
+                <img src="assets\study-pic-2.jpg" alt="Engineering Mathematics" data-label="assets/2023-study-2.jpg (Image 2)" onerror="handleImgError(this)" />
+              </div>
+              <div class="img-frame aspect-[16/10]" onclick="openLightbox('assets/2023-study-3.jpg', 'Campus Life & Lab Sessions — Sem 2 & 3 (2023)')">
+                <img src="assets\study-pic-1.jpg" alt="Semester 2 & 3 Labs" data-label="assets/2023-study-3.jpg (Image 3)" onerror="handleImgError(this)" />
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5 text-[10px] font-mono text-slate-400">
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800">C / C++</span>
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800">OOP</span>
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800">Linear Algebra</span>
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800">Probability &amp; Stats</span>
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800">Differential Equations</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- ========================================================= -->
+        <!-- ENTRY 9: MIT-WPU ADMISSION (SEPT 2022)                    -->
+        <!-- ========================================================= -->
+        <article class="relative reveal">
+          <span class="absolute -left-[22px] sm:-left-[38px] top-2 w-3.5 h-3.5 rounded-full bg-indigo-400 ring-4 ring-[#06090f]"></span>
+
+          <div class="flex flex-wrap items-center gap-2.5 mb-2">
+            <span class="font-mono text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+              Sept 2022
+            </span>
+            <span class="font-mono text-[11px] text-slate-500">Undergraduate Admission &middot; Pune, India</span>
+          </div>
+
+          <div class="rounded-xl bg-surface/70 border border-slate-800/80 p-4 sm:p-5 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+            <div class="md:col-span-7">
+              <h3 class="text-base font-semibold text-white mb-1">
+                Joined MIT World Peace University (MIT-WPU), Pune
+              </h3>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                Began the 4-year <strong class="text-slate-200">B.Tech in Computer Science &amp; Engineering</strong> program, relocating from Nagpur to Pune to start university life and hands-on engineering.
+              </p>
+            </div>
+            <div class="md:col-span-5">
+              <div class="img-frame aspect-[16/10]" onclick="openLightbox('assets/mit-wpu-campus.jpg', 'MIT World Peace University (MIT-WPU) Campus, Pune')">
+                <img src="assets\mit-wpu-campus.jpg" alt="MIT-WPU Pune Campus" data-label="assets/mit-wpu-campus.jpg (Campus Photo)" onerror="handleImgError(this)" />
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ========================================================= -->
+        <!-- ENTRY 10: COMPETITIVE EXAMS — JEE MAIN & MHT-CET 2022     -->
+        <!-- ========================================================= -->
+        <article class="relative reveal">
+          <span class="absolute -left-[22px] sm:-left-[38px] top-2 w-3.5 h-3.5 rounded-full bg-slate-500 ring-4 ring-[#06090f]"></span>
+
+          <div class="flex flex-wrap items-center gap-2.5 mb-2">
+            <span class="font-mono text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+              Apr – Jul 2022
+            </span>
+            <span class="font-mono text-[11px] text-slate-500">Engineering Entrance Examinations</span>
+          </div>
+
+          <div class="rounded-xl bg-surface/70 border border-slate-800/80 p-4 sm:p-5 flex flex-col gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- JEE Main (Left) -->
+              <div>
+                <h3 class="text-base font-semibold text-white mb-1">
+                  JEE Main 2022 — <span class="text-emerald-300 font-mono">82.65%ile</span>
+                </h3>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                  Best of two sessions (Physics: <strong class="text-slate-200">85.31</strong>, Chemistry: <strong class="text-slate-200">86.80</strong>, Maths: <strong class="text-slate-200">77.64</strong>) &middot; AIR: <strong class="text-slate-200">158,759</strong>
+                </p>
+              </div>
+              <!-- MHT-CET (Right) -->
+              <div>
+                <h3 class="text-base font-semibold text-white mb-1">
+                  MHT-CET 2022 (PCM) — <span class="text-sky-300 font-mono">95.28%ile</span>
+                </h3>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                  Physics: <strong class="text-slate-200">96.11</strong> &middot; Chemistry: <strong class="text-slate-200">92.24</strong> &middot; Mathematics: <strong class="text-slate-200">94.95</strong> (Result: 15 Sep 2022)
+                </p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <!-- JEE Scorecard (Left) -->
+              <div class="img-frame aspect-[4/3] bg-white" onclick="openLightbox('assets/JEE-Score-Card.png', 'JEE Main 2022 Scorecard — 82.65 Percentile (AIR 158,759)')">
+                <img src="assets/JEE-Score-Card.png" alt="JEE Main 2022 Scorecard" data-label="assets/JEE-Score-Card.png" onerror="handleImgError(this)" />
+              </div>
+              <!-- MHT-CET Scorecard (Right) -->
+              <div class="img-frame aspect-[4/3] bg-white" onclick="openLightbox('assets/MHT-CET-Score-Card.jpg', 'MHT-CET 2022 Scorecard — 95.28 Percentile (PCM)')">
+                <img src="assets/MHT-CET-Score-Card.jpg" alt="MHT-CET 2022 Scorecard" data-label="assets/MHT-CET-Score-Card.jpg" onerror="handleImgError(this)" />
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ========================================================= -->
+        <!-- ENTRY 11: CLASS 12 (HSC) BOARDS (MARCH 2022)              -->
+        <!-- ========================================================= -->
+        <article class="relative reveal">
+          <span class="absolute -left-[22px] sm:-left-[38px] top-2 w-3.5 h-3.5 rounded-full bg-slate-500 ring-4 ring-[#06090f]"></span>
+
+          <div class="flex flex-wrap items-center gap-2.5 mb-2">
+            <span class="font-mono text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+              Mar 2022
+            </span>
+            <span class="font-mono text-[11px] text-slate-500">Higher Secondary Certificate (Class 12) &middot; MSBSHSE</span>
+          </div>
+
+          <div class="rounded-xl bg-surface/70 border border-slate-800/80 p-4 sm:p-5 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+            <div class="md:col-span-8">
+              <h3 class="text-base font-semibold text-white mb-1">
+                Class 12 Board (Science &amp; Electronics) — <span class="text-sky-300 font-mono">82.17%</span>
+              </h3>
+              <p class="text-xs text-slate-400 leading-relaxed mb-2.5">
+                Maharashtra State Board (Nagpur Divisional Board) &middot; Total: <strong class="text-slate-200">493 / 600</strong>.
+              </p>
+              <div class="flex flex-wrap gap-1.5 text-[10px] font-mono text-slate-400">
+                <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800">Electronics: 172/200</span>
+                <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800">Maths: 84/100</span>
+                <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800">Chemistry: 82/100</span>
+                <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800">English: 79/100</span>
+                <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800">Physics: 76/100</span>
+              </div>
+            </div>
+            <div class="md:col-span-4">
+              <div class="img-frame aspect-[4/3] bg-white" onclick="openLightbox('assets/hsc-marksheet-2022.jpg', 'Class 12 (HSC) Marksheet — 82.17% (March 2022)')">
+                <img src="assets\Class-12th-Marksheet.jpeg" alt="HSC Class 12 Marksheet" data-label="assets/hsc-marksheet-2022.jpg" onerror="handleImgError(this)" />
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ========================================================= -->
+        <!-- ENTRY 12: CLASS 10 (SSC) BOARDS (MARCH 2020)              -->
+        <!-- ========================================================= -->
+        <article class="relative reveal">
+          <span class="absolute -left-[22px] sm:-left-[38px] top-2 w-3.5 h-3.5 rounded-full bg-slate-500 ring-4 ring-[#06090f]"></span>
+
+          <div class="flex flex-wrap items-center gap-2.5 mb-2">
+            <span class="font-mono text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+              Mar 2020
+            </span>
+            <span class="font-mono text-[11px] text-slate-500">Secondary School Examination (Class 10) &middot; CBSE</span>
+          </div>
+
+          <div class="rounded-xl bg-surface/70 border border-slate-800/80 p-4 sm:p-5 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+            <div class="md:col-span-8">
+              <h3 class="text-base font-semibold text-white mb-1">
+                Class 10 Board (CBSE) — <span class="text-sky-300 font-mono">83.60%</span>
+              </h3>
+              <p class="text-xs text-slate-400 leading-relaxed mb-2.5">
+                Vimaltai Tidke Convent, Atrey Layout, Nagpur &middot; Total: <strong class="text-slate-200">418 / 500</strong>.
+              </p>
+              <div class="flex flex-wrap gap-1.5 text-[10px] font-mono text-slate-400">
+                <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800">Social Science: 93</span>
+                <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800">English: 87</span>
+                <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800">Maths Std: 83</span>
+                <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800">Science: 82</span>
+                <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800">Marathi: 73</span>
+              </div>
+            </div>
+            <div class="md:col-span-4">
+              <div class="img-frame aspect-[4/3] bg-white" onclick="openLightbox('assets/ssc-marksheet-2020.jpg', 'Class 10 (CBSE) Marksheet — 83.60% (March 2020)')">
+                <img src="assets\Class-10th-Marksheet.jpeg" alt="CBSE Class 10 Marksheet" data-label="assets/ssc-marksheet-2020.jpg" onerror="handleImgError(this)" />
+              </div>
+            </div>
+          </div>
+        </article>
+
 
       </div>
     </section>
