@@ -76,6 +76,27 @@
       opacity: 1;
       transform: translateY(0);
     }
+    .skill-card {
+      background: linear-gradient(180deg, rgba(13, 19, 32, 0.96) 0%, rgba(9, 14, 26, 0.96) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .skill-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(56, 189, 248, 0.35);
+      box-shadow: 0 14px 32px -18px rgba(56, 189, 248, 0.35);
+    }
+    .skill-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.6rem;
+      border-radius: 0.45rem;
+      font-size: 0.75rem;
+      line-height: 1.1rem;
+      background: rgba(15, 23, 42, 0.9);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+    }
   </style>
 </head>
 <body class="font-sans antialiased selection:bg-sky-500/30 selection:text-sky-200 grid-bg overflow-x-hidden">
@@ -95,7 +116,7 @@
         <button type="button" data-filter="skills" class="nav-filter-btn hover:text-sky-400 transition">Skills</button>
         <button type="button" data-filter="internships" class="nav-filter-btn hover:text-sky-400 transition">Internships</button>
         <button type="button" data-filter="publications" class="nav-filter-btn hover:text-sky-400 transition">Publications</button>
-        <button type="button" data-filter="academics" class="nav-filter-btn hover:text-sky-400 transition">Academics</button>
+        <button type="button" data-filter="academics" class="nav-filter-btn hover:text-sky-400 transition">Education</button>
         <button type="button" data-filter="contact" class="nav-filter-btn hover:text-sky-400 transition">Contact</button>
         <a href="assets\Aditya_Subhedar_Resume.pdf" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-md bg-white text-slate-950 font-semibold hover:bg-sky-200 transition">
           Resume PDF
@@ -116,22 +137,7 @@
         <button type="button" data-filter="skills" class="nav-filter-btn mobile-link text-left py-1.5 hover:text-sky-400 transition">Skills</button>
         <button type="button" data-filter="internships" class="nav-filter-btn mobile-link text-left py-1.5 hover:text-sky-400 transition">Internships</button>
         <button type="button" data-filter="publications" class="nav-filter-btn mobile-link text-left py-1.5 hover:text-sky-400 transition">Publications</button>
-        <button type="button" data-filter="academics" class="nav-filter-btn mobile-link text-left py-1.5 hover:text-sky-400 transition">Academics</button>
-        <button type="button" data-filter="contact" class="nav-filter-btn mobile-link text-left py-1.5 hover:text-sky-400 transition">Contact</button>
-        <a href="Aditya_Subhedar_Resume.pdf" target="_blank" rel="noopener" class="mt-1 text-center px-3.5 py-2 rounded-md bg-white text-slate-950 font-semibold hover:bg-sky-200 transition">
-          Resume PDF
-        </a>
-      </div>
-    </div>
-
-    <!-- Mobile Dropdown Nav -->
-    <div id="mobileMenu" class="hidden md:hidden px-4 pb-4 pt-2 border-t border-slate-800/80 bg-[#06090f]/95">
-      <div class="flex flex-col gap-2 text-sm text-slate-300">
-        <button type="button" data-filter="timeline" class="nav-filter-btn mobile-link text-left py-1.5 text-sky-400 font-medium transition">Timeline</button>
-        <button type="button" data-filter="skills" class="nav-filter-btn mobile-link text-left py-1.5 hover:text-sky-400 transition">Skills</button>
-        <button type="button" data-filter="internships" class="nav-filter-btn mobile-link text-left py-1.5 hover:text-sky-400 transition">Internships</button>
-        <button type="button" data-filter="publications" class="nav-filter-btn mobile-link text-left py-1.5 hover:text-sky-400 transition">Publications</button>
-        <button type="button" data-filter="academics" class="nav-filter-btn mobile-link text-left py-1.5 hover:text-sky-400 transition">Academics</button>
+        <button type="button" data-filter="academics" class="nav-filter-btn mobile-link text-left py-1.5 hover:text-sky-400 transition">Education</button>
         <button type="button" data-filter="contact" class="nav-filter-btn mobile-link text-left py-1.5 hover:text-sky-400 transition">Contact</button>
         <a href="Aditya_Subhedar_Resume.pdf" target="_blank" rel="noopener" class="mt-1 text-center px-3.5 py-2 rounded-md bg-white text-slate-950 font-semibold hover:bg-sky-200 transition">
           Resume PDF
@@ -139,6 +145,8 @@
       </div>
     </div>
   </header>
+
+   
 
   <!-- Left Fixed Social Rail (Large Desktop Only) -->
   <div class="hidden xl:flex fixed left-6 bottom-0 flex-col items-center gap-4 z-40">
@@ -152,7 +160,7 @@
         <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
       </svg>
     </a>
-    <a href="https://instagram.com/adi1ya_s" target="_blank" rel="noopener" aria-label="Instagram" class="w-9 h-9 rounded-full bg-slate-900/90 border border-slate-700/80 flex items-center justify-center text-slate-300 hover:text-pink-400 hover:border-pink-400 transition">
+    <a href="https://www.instagram.com/adi1ya_s_?fqnt=ZXc1eDRpOTQ3cWRl" target="_blank" rel="noopener" aria-label="Instagram" class="w-9 h-9 rounded-full bg-slate-900/90 border border-slate-700/80 flex items-center justify-center text-slate-300 hover:text-pink-400 hover:border-pink-400 transition">
       <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"/>
       </svg>
@@ -249,7 +257,7 @@
           <a href="https://www.linkedin.com/in/aditya--subhedar/" target="_blank" rel="noopener" class="w-10 h-10 rounded-full bg-slate-900 border border-slate-700 flex items-center justify-center text-slate-300 hover:text-sky-400 hover:border-sky-400 transition" aria-label="LinkedIn">
             <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
           </a>
-          <a href="https://instagram.com/adi1ya_s" target="_blank" rel="noopener" class="w-10 h-10 rounded-full bg-slate-900 border border-slate-700 flex items-center justify-center text-slate-300 hover:text-pink-400 hover:border-pink-400 transition" aria-label="Instagram">
+          <a href="https://www.instagram.com/adi1ya_s_?fqnt=ZXc1eDRpOTQ3cWRl" target="_blank" rel="noopener" class="w-10 h-10 rounded-full bg-slate-900 border border-slate-700 flex items-center justify-center text-slate-300 hover:text-pink-400 hover:border-pink-400 transition" aria-label="Instagram">
             <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"/></svg>
           </a>
           <a href="https://wa.me/919372163641" target="_blank" rel="noopener" class="w-10 h-10 rounded-full bg-slate-900 border border-slate-700 flex items-center justify-center text-slate-300 hover:text-emerald-400 hover:border-emerald-400 transition" aria-label="WhatsApp">
@@ -268,53 +276,270 @@
       </div>
     </section>
 
-    <!-- Technical Stack & Coding Profiles -->
-    <section id="skills" class="py-12 sm:py-16 border-t border-slate-800/80 grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-10 reveal">
-      <div class="md:col-span-2">
-        <span class="font-mono text-xs text-sky-400 uppercase tracking-widest">Capabilities</span>
-        <h2 class="text-2xl font-bold text-white mt-1 mb-6">Technical Stack</h2>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div class="p-4 rounded-xl bg-surface border border-slate-800/90">
-            <h3 class="text-xs font-mono text-slate-400 uppercase mb-2.5">Languages</h3>
-            <p class="text-sm text-slate-200 leading-relaxed">Python, C, C++, CUDA, SQL (MySQL), Bash, LaTeX</p>
-          </div>
-          <div class="p-4 rounded-xl bg-surface border border-slate-800/90">
-            <h3 class="text-xs font-mono text-slate-400 uppercase mb-2.5">AI / ML &amp; Vision</h3>
-            <p class="text-sm text-slate-200 leading-relaxed">OpenCV, TensorFlow, ONNX, Scikit-learn, scikit-image, NumPy, Pandas, Matplotlib, Flask, Tkinter</p>
-          </div>
-          <div class="p-4 rounded-xl bg-surface border border-slate-800/90">
-            <h3 class="text-xs font-mono text-slate-400 uppercase mb-2.5">Tools &amp; Cloud</h3>
-            <p class="text-sm text-slate-200 leading-relaxed">AWS, Linux, Git, GitHub, REST APIs, Edge Hardware (Raspberry Pi / IoT)</p>
-          </div>
-          <div class="p-4 rounded-xl bg-surface border border-slate-800/90">
-            <h3 class="text-xs font-mono text-slate-400 uppercase mb-2.5">Core CS &amp; Math</h3>
-            <p class="text-sm text-slate-200 leading-relaxed">DSA, OOP, DBMS, SDLC, Linear Algebra, Calculus, Probability &amp; Statistics</p>
-          </div>
-        </div>
-      </div>
+    <!-- Technical Stack, Engineering Craft & Coding Profiles -->
+    <section id="skills" class="py-12 sm:py-16 border-t border-slate-800/80 reveal">
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-8 sm:gap-10 items-start">
 
-      <div>
-        <span class="font-mono text-xs text-sky-400 uppercase tracking-widest">Profiles</span>
-        <h2 class="text-2xl font-bold text-white mt-1 mb-6">Links</h2>
-        <div class="space-y-3">
-          <a href="https://github.com/aditya-subhedar" target="_blank" rel="noopener" class="flex items-center justify-between p-4 rounded-xl bg-surface border border-slate-800/90 hover:border-sky-500/40 transition text-sm">
-            <span class="text-white font-medium">GitHub</span>
-            <span class="font-mono text-xs text-slate-400">aditya-subhedar ↗</span>
-          </a>
-          <a href="https://leetcode.com/u/Aditya_2254" target="_blank" rel="noopener" class="flex items-center justify-between p-4 rounded-xl bg-surface border border-slate-800/90 hover:border-sky-500/40 transition text-sm">
-            <span class="text-white font-medium">LeetCode</span>
-            <span class="font-mono text-xs text-slate-400">Aditya_2254 ↗</span>
-          </a>
-          <a href="https://hackerrank.com/h1032222385" target="_blank" rel="noopener" class="flex items-center justify-between p-4 rounded-xl bg-surface border border-slate-800/90 hover:border-sky-500/40 transition text-sm">
-            <span class="text-white font-medium">HackerRank</span>
-            <span class="font-mono text-xs text-slate-400">h1032222385 ↗</span>
-          </a>
+        <!-- Main Capabilities Grid -->
+        <div class="xl:col-span-9 space-y-8">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-800/80 pb-5">
+            <div>
+              <span class="font-mono text-xs text-sky-400 uppercase tracking-widest">Capabilities</span>
+              <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Engineering, Research &amp; Tech Stack</h2>
+              <p class="text-sm text-slate-400 mt-1.5 max-w-2xl">
+                End-to-end delivery spanning edge CV optimization, multi-stage pipelines, lab-to-production SDLC, and peer-reviewed scientific writing.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2 text-[11px] font-mono">
+              <span class="px-2.5 py-1 rounded-full bg-sky-500/10 text-sky-300 border border-sky-500/25">6 Domains</span>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/25">Research &rarr; Prod</span>
+            </div>
+          </div>
+
+          <!-- Highlight Strip -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            <div class="rounded-xl bg-sky-500/[0.06] border border-sky-500/20 px-4 py-3.5">
+              <div class="font-mono text-[11px] uppercase tracking-wider text-sky-300">Edge &amp; Systems</div>
+              <div class="text-sm font-semibold text-white mt-0.5">Quantized CV &amp; CUDA Pipelines</div>
+              <div class="text-xs text-slate-400 mt-1">Post-training quantization, ONNX Runtime, ROI routing &amp; Raspberry Pi deployment.</div>
+            </div>
+            <div class="rounded-xl bg-emerald-500/[0.06] border border-emerald-500/20 px-4 py-3.5">
+              <div class="font-mono text-[11px] uppercase tracking-wider text-emerald-300">Product &amp; SDLC</div>
+              <div class="text-sm font-semibold text-white mt-0.5">User-Driven Lab Software</div>
+              <div class="text-xs text-slate-400 mt-1">Requirements gathering, iterative bench testing, presets, and release docs, live demonstrations.</div>
+            </div>
+            <div class="rounded-xl bg-indigo-500/[0.06] border border-indigo-500/20 px-4 py-3.5">
+              <div class="font-mono text-[11px] uppercase tracking-wider text-indigo-300">Scientific Rigor</div>
+              <div class="text-sm font-semibold text-white mt-0.5">Manuscripts &amp; Benchmarks</div>
+              <div class="text-xs text-slate-400 mt-1">Research gap identification, Technical writing, manual-vs-automated validation.</div>
+            </div>
+          </div>
+
+          <!-- 6 Domain Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+
+            <!-- 1. Languages & Core CS -->
+            <div class="skill-card rounded-2xl p-5">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-8 h-8 rounded-lg bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-300">
+                    <i data-lucide="terminal" class="w-4 h-4"></i>
+                  </span>
+                  <h3 class="text-sm font-semibold text-white">Languages &amp; Core CS</h3>
+                </div>
+                <span class="font-mono text-[10px] text-slate-400 uppercase">Foundations</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5 mb-3">
+                <span class="skill-pill">Python</span>
+                <span class="skill-pill">C / C++</span>
+                <span class="skill-pill">CUDA</span>
+                <span class="skill-pill">SQL (MySQL)</span>
+                <span class="skill-pill">Bash</span>
+                <span class="skill-pill">LaTeX</span>
+                <span class="skill-pill">DSA</span>
+                <span class="skill-pill">OOP</span>
+                <span class="skill-pill">DBMS</span>
+              </div>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                Linear Algebra, Calculus, Differential Equations, Probability &amp; Statistics.
+              </p>
+            </div>
+
+            <!-- 2. AI, Computer Vision & Model Optimization -->
+            <div class="skill-card rounded-2xl p-5">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-300">
+                    <i data-lucide="scan-eye" class="w-4 h-4"></i>
+                  </span>
+                  <h3 class="text-sm font-semibold text-white">AI / CV &amp; Model Optimization</h3>
+                </div>
+                <span class="font-mono text-[10px] text-emerald-300 uppercase">Inference</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5 mb-3">
+                <span class="skill-pill">OpenCV</span>
+                <span class="skill-pill">PyTorch / TensorFlow</span>
+                <span class="skill-pill">YOLOv8</span>
+                <span class="skill-pill">ONNX Runtime</span>
+                <span class="skill-pill">Post-Training Quantization</span>
+                <span class="skill-pill">scikit-image</span>
+                <span class="skill-pill">Scikit-learn</span>
+                <span class="skill-pill">NumPy / Pandas</span>
+                <span class="skill-pill">Matplotlib</span>
+              </div>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                Footprint reduction, latency tuning, dataset curation &amp; augmentation, classical + deep segmentation.
+              </p>
+            </div>
+
+            <!-- 3. Pipeline Architecture & Deployment -->
+            <div class="skill-card rounded-2xl p-5">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-8 h-8 rounded-lg bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-300">
+                    <i data-lucide="workflow" class="w-4 h-4"></i>
+                  </span>
+                  <h3 class="text-sm font-semibold text-white">Pipeline Architecture &amp; Ops</h3>
+                </div>
+                <span class="font-mono text-[10px] text-cyan-300 uppercase">Systems</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5 mb-3">
+                <span class="skill-pill">Multi-Stage CV Pipelines</span>
+                <span class="skill-pill">Frame Filtering &amp; ROI Routing</span>
+                <span class="skill-pill">ThreadPoolExecutor Caching</span>
+                <span class="skill-pill">REST APIs &amp; Flask</span>
+                <span class="skill-pill">Tkinter Desktop UI</span>
+                <span class="skill-pill">Docker</span>
+                <span class="skill-pill">AWS &amp; Linux</span>
+                <span class="skill-pill">Raspberry Pi &amp; IoT</span>
+              </div>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                End-to-end packaging, memory-bounded streaming, hardware calibration, and cross-lab distribution.
+              </p>
+            </div>
+
+            <!-- 4. SDLC, Agile & Project Management -->
+            <div class="skill-card rounded-2xl p-5">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-8 h-8 rounded-lg bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-300">
+                    <i data-lucide="git-branch" class="w-4 h-4"></i>
+                  </span>
+                  <h3 class="text-sm font-semibold text-white">SDLC, Agile &amp; Delivery</h3>
+                </div>
+                <span class="font-mono text-[10px] text-indigo-300 uppercase">Execution</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5 mb-3">
+                <span class="skill-pill">Full SDLC Ownership</span>
+                <span class="skill-pill">Agile / Iterative Sprints</span>
+                <span class="skill-pill">Project Scoping &amp; Milestones</span>
+                <span class="skill-pill">Requirements Gathering</span>
+                <span class="skill-pill">Git &amp; GitHub Workflows</span>
+                <span class="skill-pill">Release Management</span>
+                <span class="skill-pill">JSON Presets &amp; Backward Compatibility</span>
+              </div>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                Turning ambiguous lab/client workflows into scoped deliverables with clear risk trade-offs.
+              </p>
+            </div>
+
+            <!-- 5. Testing, QA & Benchmarking -->
+            <div class="skill-card rounded-2xl p-5">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-8 h-8 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-300">
+                    <i data-lucide="gauge" class="w-4 h-4"></i>
+                  </span>
+                  <h3 class="text-sm font-semibold text-white">Testing, QA &amp; Benchmarking</h3>
+                </div>
+                <span class="font-mono text-[10px] text-amber-300 uppercase">Validation</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5 mb-3">
+                <span class="skill-pill">User Acceptance Testing (UAT)</span>
+                <span class="skill-pill">Bench &amp; Usability Audits</span>
+                <span class="skill-pill">Latency &amp; FPS Profiling</span>
+                <span class="skill-pill">mAP50, DSC &amp; Accuracy Audits</span>
+                <span class="skill-pill">Ablation Studies</span>
+                <span class="skill-pill">Regression &amp; Edge-Case QA</span>
+                <span class="skill-pill">Manual vs. Automated Parity</span>
+              </div>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                Empirical verification across raw microscopy formats, noisy feeds, and constrained edge devices.
+              </p>
+            </div>
+
+            <!-- 6. Cross-Disciplinary Research & Writing -->
+            <div class="skill-card rounded-2xl p-5">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-8 h-8 rounded-lg bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-300">
+                    <i data-lucide="file-text" class="w-4 h-4"></i>
+                  </span>
+                  <h3 class="text-sm font-semibold text-white">Research &amp; Technical Writing</h3>
+                </div>
+                <span class="font-mono text-[10px] text-purple-300 uppercase">Authorship</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5 mb-3">
+                <span class="skill-pill">Manuscript Co-Authorship</span>
+                <span class="skill-pill">Conference Paper Drafting</span>
+                <span class="skill-pill">API &amp; User Documentation</span>
+                <span class="skill-pill">Architecture Specs</span>
+                <span class="skill-pill">Experimental Protocols</span>
+                <span class="skill-pill">Cross-Lab Collaboration</span>
+                <span class="skill-pill">Technical Blogs</span>
+              </div>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                Translating domain terminology between neuroscientists, hardware engineers, and reviewers.
+              </p>
+            </div>
+
+          </div>
         </div>
+
+        <!-- Right Sidebar: Profiles & Quick Snapshot -->
+        <aside class="xl:col-span-3 space-y-5 xl:sticky xl:top-24">
+          <div>
+            <span class="font-mono text-xs text-sky-400 uppercase tracking-widest">Profiles</span>
+            <h2 class="text-2xl font-bold text-white mt-1 mb-4">Links</h2>
+            <div class="space-y-3">
+              <a href="https://www.linkedin.com/in/aditya--subhedar/" target="_blank" rel="noopener" class="skill-card flex items-center justify-between p-4 rounded-xl text-sm group">
+                <span class="text-white font-medium group-hover:text-[#38bdf8] transition">LinkedIn</span>
+                <span class="font-mono text-xs text-[#60a5fa]">aditya--subhedar &#8599;</span>
+              </a>
+              <a href="https://github.com/aditya-subhedar" target="_blank" rel="noopener" class="skill-card flex items-center justify-between p-4 rounded-xl text-sm group">
+                <span class="text-white font-medium group-hover:text-sky-300 transition">GitHub</span>
+                <span class="font-mono text-xs text-slate-400">aditya-subhedar &#8599;</span>
+              </a>
+              <a href="https://leetcode.com/u/Aditya_2254" target="_blank" rel="noopener" class="skill-card flex items-center justify-between p-4 rounded-xl text-sm group">
+                <span class="text-white font-medium group-hover:text-sky-300 transition">LeetCode</span>
+                <span class="font-mono text-xs text-slate-400">Aditya_2254 &#8599;</span>
+              </a>
+              <a href="https://hackerrank.com/h1032222385" target="_blank" rel="noopener" class="skill-card flex items-center justify-between p-4 rounded-xl text-sm group">
+                <span class="text-white font-medium group-hover:text-sky-300 transition">HackerRank</span>
+                <span class="font-mono text-xs text-slate-400">h1032222385 &#8599;</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-[#090e1a] border border-slate-800/90 p-4 space-y-3">
+            <div class="font-mono text-[11px] uppercase tracking-wider text-slate-400">Proven In Practice</div>
+            <div class="space-y-2.5 text-xs">
+              <div class="flex items-start justify-between gap-2 border-b border-slate-800/70 pb-2">
+                <span class="text-slate-300">KytoQuant</span>
+                <span class="font-mono text-sky-300 text-right">IHC Suite &amp; MS</span>
+              </div>
+              <div class="flex items-start justify-between gap-2 border-b border-slate-800/70 pb-2">
+                <a href="https://github.com/aditya-subhedar/oft-behavioral-tracker" target="_blank" rel="noopener" class="text-slate-300 hover:text-sky-300 transition">OFT Tracker</a>
+                <span class="font-mono text-sky-300 text-right">MOG2 / Homography</span>
+              </div>
+              <div class="flex items-start justify-between gap-2 border-b border-slate-800/70 pb-2">
+                <span class="text-slate-300">IndoAI Edge CV</span>
+                <span class="font-mono text-emerald-300 text-right">INT8 / RPi</span>
+              </div>
+              <div class="flex items-start justify-between gap-2 border-b border-slate-800/70 pb-2">
+                <span class="text-slate-300">SDPS Pipeline</span>
+                <span class="font-mono text-amber-300 text-right">ONNX / CUDA</span>
+              </div>
+              <div class="flex items-start justify-between gap-2 border-b border-slate-800/70 pb-2">
+                <span class="text-slate-300">IoT OFT Chamber</span>
+                <span class="font-mono text-rose-300 text-right">Firmware / Ops</span>
+              </div>
+              <div class="flex items-start justify-between gap-2">
+                <a href="https://snpnindia.org" target="_blank" rel="noopener" class="text-slate-300 hover:text-cyan-300 transition">SNPN India Portal</a>
+                <span class="font-mono text-cyan-300 text-right">Web Deployed</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+
       </div>
     </section>
 
+      
+    </section>
+
     <!-- Chronological Timeline Header -->
-    <section id="timeline" class="scroll-mt-20 pt-16 sm:pt-20 pb-10">
+    <section id="timeline" class="scroll-mt-20 pt-16 sm:pt-10 pb-10">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 sm:mb-14">
         <div>
           <span class="font-mono text-xs text-sky-400 uppercase tracking-widest">Chronological Archive</span>
@@ -330,6 +555,60 @@
         </div>
       </div>
 
+      <!-- At-a-Glance Education Table (Shown on Education view) -->
+      <div id="educationSummaryTable" class="hidden mb-12 rounded-2xl bg-surface border border-indigo-500/25 overflow-hidden shadow-xl shadow-indigo-950/20">
+        <div class="px-5 py-4 border-b border-slate-800/90 flex flex-wrap items-center justify-between gap-2 bg-[#090e1a]/70">
+          <div>
+            <span class="font-mono text-[11px] text-indigo-300 uppercase tracking-wider">Quick Overview</span>
+            <h3 class="text-base sm:text-lg font-semibold text-white">Academic Summary</h3>
+          </div>
+          <span class="font-mono text-xs text-slate-400">Scroll down for transcripts, GPA chart &amp; scorecards ↓</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-slate-800/90 bg-[#070b14] font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                <th class="py-3.5 px-4 sm:px-5">Qualification / Exam</th>
+                <th class="py-3.5 px-4 sm:px-5">Institution / Board</th>
+                <th class="py-3.5 px-4 sm:px-5">Period</th>
+                <th class="py-3.5 px-4 sm:px-5 text-right">Score</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800/70">
+              <tr class="hover:bg-surfaceHover/60 transition">
+                <td class="py-3.5 px-4 sm:px-5 font-semibold text-white">B.Tech in Computer Science &amp; Engineering</td>
+                <td class="py-3.5 px-4 sm:px-5 text-slate-300">MIT World Peace University (MIT-WPU), Pune</td>
+                <td class="py-3.5 px-4 sm:px-5 font-mono text-xs text-slate-400 whitespace-nowrap">2022 – 2026</td>
+                <td class="py-3.5 px-4 sm:px-5 text-right font-mono text-indigo-300 font-semibold whitespace-nowrap">7.72 CGPA</td>
+              </tr>
+              <tr class="hover:bg-surfaceHover/60 transition">
+                <td class="py-3.5 px-4 sm:px-5 font-medium text-white">MHT-CET (PCM)</td>
+                <td class="py-3.5 px-4 sm:px-5 text-slate-300">State CET Cell, Maharashtra</td>
+                <td class="py-3.5 px-4 sm:px-5 font-mono text-xs text-slate-400 whitespace-nowrap">2022</td>
+                <td class="py-3.5 px-4 sm:px-5 text-right font-mono text-sky-300 font-semibold whitespace-nowrap">95.28 %ile</td>
+              </tr>
+              <tr class="hover:bg-surfaceHover/60 transition">
+                <td class="py-3.5 px-4 sm:px-5 font-medium text-white">JEE Main (Best of 2 Sessions)</td>
+                <td class="py-3.5 px-4 sm:px-5 text-slate-300">NTA (AIR 158,759)</td>
+                <td class="py-3.5 px-4 sm:px-5 font-mono text-xs text-slate-400 whitespace-nowrap">2022</td>
+                <td class="py-3.5 px-4 sm:px-5 text-right font-mono text-emerald-300 font-semibold whitespace-nowrap">82.65 %ile</td>
+              </tr>
+              <tr class="hover:bg-surfaceHover/60 transition">
+                <td class="py-3.5 px-4 sm:px-5 font-medium text-white">Class 12 (HSC — Science &amp; Electronics)</td>
+                <td class="py-3.5 px-4 sm:px-5 text-slate-300">MSBSHSE, Nagpur Division</td>
+                <td class="py-3.5 px-4 sm:px-5 font-mono text-xs text-slate-400 whitespace-nowrap">2021 – 2022</td>
+                <td class="py-3.5 px-4 sm:px-5 text-right font-mono text-sky-300 font-semibold whitespace-nowrap">82.17%</td>
+              </tr>
+              <tr class="hover:bg-surfaceHover/60 transition">
+                <td class="py-3.5 px-4 sm:px-5 font-medium text-white">Class 10 (SSC)</td>
+                <td class="py-3.5 px-4 sm:px-5 text-slate-300">CBSE (Vimaltai Tidke Convent, Nagpur)</td>
+                <td class="py-3.5 px-4 sm:px-5 font-mono text-xs text-slate-400 whitespace-nowrap">2019 – 2020</td>
+                <td class="py-3.5 px-4 sm:px-5 text-right font-mono text-sky-300 font-semibold whitespace-nowrap">83.60%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
       <!-- Vertical Timeline Container -->
       <div class="relative pl-6 sm:pl-12 space-y-12 sm:space-y-16">
         <!-- Vertical Gradient Line -->
@@ -1424,9 +1703,11 @@
       const skills = document.getElementById('skills');
       const timeline = document.getElementById('timeline');
       const contact = document.getElementById('contact');
+      const eduTable = document.getElementById('educationSummaryTable');
       const titleEl = document.getElementById('timelineTitle');
       const subtitleEl = document.getElementById('timelineSubtitle');
       const articles = document.querySelectorAll('#timeline article');
+      
 
       const activeTab = view === 'timeline' ? 'timeline' : view;
       document.querySelectorAll('.nav-filter-btn').forEach(btn => {
@@ -1440,6 +1721,7 @@
       skills?.classList.add('hidden');
       timeline?.classList.add('hidden');
       contact?.classList.add('hidden');
+      eduTable?.classList.add('hidden');
 
       if (view === 'about' || view === 'timeline') {
         hero?.classList.remove('hidden');
@@ -1463,6 +1745,7 @@
         contact?.classList.add('visible');
       } else {
         timeline?.classList.remove('hidden');
+        if (view === 'academics') eduTable?.classList.remove('hidden');
         articles.forEach(a => {
           const cats = (a.dataset.category || '').split(' ');
           if (cats.includes(view)) {
